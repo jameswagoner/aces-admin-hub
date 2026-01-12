@@ -55,14 +55,14 @@
     
     --radius: 0.75rem;
     
-    /* Sidebar - Dark Industrial */
-    --sidebar-background: 220 25% 12%;
-    --sidebar-foreground: 210 20% 98%;
+    /* Sidebar - Light Industrial */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 25% 12%;
     --sidebar-primary: 25 95% 50%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 20% 18%;
-    --sidebar-accent-foreground: 210 20% 98%;
-    --sidebar-border: 220 20% 20%;
+    --sidebar-accent: 210 15% 95%;
+    --sidebar-accent-foreground: 220 25% 12%;
+    --sidebar-border: 210 20% 90%;
     --sidebar-ring: 25 95% 50%;
     
     /* Chart Colors */
