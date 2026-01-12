@@ -75,8 +75,8 @@ export function AppSidebar() {
                       className={cn(
                         "transition-all duration-200 rounded-lg h-11",
                         isActive 
-                          ? "bg-primary text-primary-foreground shadow-primary font-semibold" 
-                          : "hover:bg-sidebar-accent"
+                          ? "bg-primary/10 text-primary border-l-4 border-primary font-semibold" 
+                          : "hover:bg-secondary text-foreground"
                       )}
                     >
                       <NavLink to={item.url} className="flex items-center gap-3">
