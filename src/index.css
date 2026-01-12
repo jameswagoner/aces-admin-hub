@@ -94,25 +94,6 @@
     @apply bg-background text-foreground antialiased;
     font-family: 'Work Sans', system-ui, sans-serif;
   }
-  
-  /* Ensure minimum touch targets for industrial/outdoor use */
-  button, 
-  [role="button"],
-  a,
-  input[type="checkbox"],
-  input[type="radio"] {
-    min-height: 44px;
-    min-width: 44px;
-  }
-  
-  /* Exception for icon buttons that are explicitly sized smaller */
-  button.h-8,
-  button.h-9,
-  [role="button"].h-8,
-  [role="button"].h-9 {
-    min-height: auto;
-    min-width: auto;
-  }
 }
 
 @layer components {
