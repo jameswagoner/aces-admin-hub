@@ -24,20 +24,20 @@ export function StatsCard({
   iconClassName 
 }: StatsCardProps) {
   return (
-    <Card className={cn("", className)}>
+    <Card className={cn("transition-all duration-200 hover:shadow-lg hover:-translate-y-1", className)}>
       <CardContent className="p-6">
         <div className="flex items-start justify-between">
           <div className="space-y-2">
             <p className="text-sm font-medium text-muted-foreground">{title}</p>
-            <p className="text-3xl font-bold">{value}</p>
+            <p className="text-3xl font-bold tracking-tight">{value}</p>
             {trend && (
-              <div className="flex items-center gap-1 text-sm">
+              <div className="flex items-center gap-1.5 text-sm">
                 {trend.isPositive ? (
                   <TrendingUp className="h-4 w-4 text-success" />
                 ) : (
                   <TrendingDown className="h-4 w-4 text-destructive" />
                 )}
-                <span className={trend.isPositive ? "text-success" : "text-destructive"}>
+                <span className={cn("font-semibold", trend.isPositive ? "text-success" : "text-destructive")}>
                   {trend.value}%
                 </span>
                 <span className="text-muted-foreground">vs last month</span>
@@ -45,10 +45,10 @@ export function StatsCard({
             )}
           </div>
           <div className={cn(
-            "flex h-12 w-12 items-center justify-center rounded-lg",
-            iconClassName || "bg-primary/10"
+            "flex h-14 w-14 items-center justify-center rounded-xl shadow-primary",
+            iconClassName || "bg-primary"
           )}>
-            <Icon className="h-6 w-6 text-primary" />
+            <Icon className="h-7 w-7 text-primary-foreground" />
           </div>
         </div>
       </CardContent>

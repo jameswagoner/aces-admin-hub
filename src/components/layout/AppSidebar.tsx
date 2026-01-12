@@ -47,12 +47,12 @@ export function AppSidebar() {
     <Sidebar collapsible="icon" className="border-r-0">
       <SidebarHeader className="border-b border-sidebar-border p-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary shadow-primary">
             <Shield className="h-5 w-5 text-primary-foreground" />
           </div>
           {!collapsed && (
             <div className="flex flex-col">
-              <span className="text-sm font-semibold text-sidebar-foreground">ACES</span>
+              <span className="text-base font-bold text-sidebar-foreground">ACES</span>
               <span className="text-xs text-sidebar-foreground/70">Training Platform</span>
             </div>
           )}
@@ -73,8 +73,10 @@ export function AppSidebar() {
                       asChild
                       tooltip={item.title}
                       className={cn(
-                        "transition-colors",
-                        isActive && "bg-sidebar-accent text-sidebar-accent-foreground"
+                        "transition-all duration-200 rounded-lg h-11",
+                        isActive 
+                          ? "bg-primary text-primary-foreground shadow-primary font-semibold" 
+                          : "hover:bg-sidebar-accent"
                       )}
                     >
                       <NavLink to={item.url} className="flex items-center gap-3">
@@ -91,7 +93,7 @@ export function AppSidebar() {
       </SidebarContent>
       
       <div className="mt-auto border-t border-sidebar-border p-2">
-        <SidebarTrigger className="w-full justify-center text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
+        <SidebarTrigger className="w-full justify-center text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground rounded-lg h-11">
           <ChevronLeft className={cn(
             "h-4 w-4 transition-transform",
             collapsed && "rotate-180"
