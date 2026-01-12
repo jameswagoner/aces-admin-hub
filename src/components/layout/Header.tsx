@@ -15,7 +15,7 @@ import { SidebarTrigger } from "@/components/ui/sidebar";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6 shadow-sm">
       <SidebarTrigger className="md:hidden" />
       
       <div className="flex flex-1 items-center gap-4">
@@ -24,7 +24,7 @@ export function Header() {
           <Input
             type="search"
             placeholder="Search users, modules, reports..."
-            className="pl-10 bg-background"
+            className="pl-10 bg-background h-11"
           />
         </div>
       </div>

@@ -35,13 +35,14 @@ const Dashboard = () => {
           value="87%"
           icon={TrendingUp}
           trend={{ value: 3, isPositive: true }}
+          iconClassName="bg-success"
         />
         <StatsCard
           title="Overdue Count"
           value="23"
           icon={AlertTriangle}
           trend={{ value: 5, isPositive: false }}
-          iconClassName="bg-destructive/10"
+          iconClassName="bg-destructive"
         />
       </div>
 
