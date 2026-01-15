@@ -81,12 +81,9 @@ const ModulesPage = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold">Training Modules</h1>
-          <p className="text-muted-foreground">Manage training content and assignments</p>
-        </div>
-        <Button><Plus className="h-4 w-4 mr-2" />Create Module</Button>
+      <div>
+        <h1 className="text-2xl font-bold">Training Modules</h1>
+        <p className="text-muted-foreground">Manage training content and assignments</p>
       </div>
 
       <div className="flex items-center gap-4">
