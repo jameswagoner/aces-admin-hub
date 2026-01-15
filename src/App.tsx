@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { DashboardLayout } from "@/components/layout";
 import Dashboard from "./pages/Dashboard";
 import UsersPage from "./pages/UsersPage";
+import UserDetailsPage from "./pages/UserDetailsPage";
 import ModulesPage from "./pages/ModulesPage";
 import CompliancePage from "./pages/CompliancePage";
 import TrainingPathsPage from "./pages/TrainingPathsPage";
@@ -27,6 +28,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/users" element={<UsersPage />} />
+            <Route path="/users/:id" element={<UserDetailsPage />} />
             <Route path="/modules" element={<ModulesPage />} />
             <Route path="/compliance" element={<CompliancePage />} />
             <Route path="/training-paths" element={<TrainingPathsPage />} />
