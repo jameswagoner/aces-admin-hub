@@ -29,6 +29,12 @@ const initialModules: Module[] = [
   { id: "mod_004", title: "Electrical Safety", category: "Electrical", duration: "50 min", type: "video", enabled: false, thumbnail: "⚡", assignedUsers: 0 },
   { id: "mod_005", title: "Ladder Safety 2026", category: "Fall Protection", duration: "35 min", type: "pdf", enabled: true, thumbnail: "🪜", assignedUsers: 156 },
   { id: "mod_006", title: "Chemical Handling", category: "Hazmat", duration: "55 min", type: "video", enabled: false, thumbnail: "🧪", assignedUsers: 98 },
+  { id: "mod_007", title: "Confined Space Entry", category: "Safety Equipment", duration: "40 min", type: "video", enabled: true, thumbnail: "🚧", assignedUsers: 145 },
+  { id: "mod_008", title: "Emergency Response Plan", category: "Emergency", duration: "50 min", type: "pdf", enabled: true, thumbnail: "🚨", assignedUsers: 267 },
+  { id: "mod_009", title: "Forklift Operation", category: "Equipment", duration: "65 min", type: "video", enabled: true, thumbnail: "🚜", assignedUsers: 89 },
+  { id: "mod_010", title: "Hearing Conservation", category: "Health", duration: "25 min", type: "pdf", enabled: true, thumbnail: "👂", assignedUsers: 178 },
+  { id: "mod_011", title: "Lockout/Tagout Procedures", category: "Electrical", duration: "45 min", type: "video", enabled: true, thumbnail: "🔒", assignedUsers: 203 },
+  { id: "mod_012", title: "Respiratory Protection", category: "Health", duration: "40 min", type: "video", enabled: false, thumbnail: "😷", assignedUsers: 0 },
 ];
 
 const categories = [
