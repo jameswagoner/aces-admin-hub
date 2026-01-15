@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Switch } from "@/components/ui/switch";
+
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { FilterSelect } from "@/components/shared";
 import { AssignUsersModal } from "@/components/modules";
@@ -133,17 +133,19 @@ const ModulesPage = () => {
               </div>
               <div className="mt-3 flex items-center justify-between">
                 <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                  <span className="flex items-center gap-1"><Play className="h-3 w-3" />{module.duration}</span>
+                  {module.type === "video" && (
+                    <span className="flex items-center gap-1"><Play className="h-3 w-3" />{module.duration}</span>
+                  )}
                   <span className="flex items-center gap-1"><Users className="h-3 w-3" />{module.assignedUsers} users</span>
                 </div>
-                <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
-                  <span className="text-xs text-muted-foreground">{module.enabled ? 'On' : 'Off'}</span>
-                  <Switch 
-                    checked={module.enabled} 
-                    onCheckedChange={() => {}} 
-                    onClick={(e) => toggleModuleEnabled(module.id, e)}
-                  />
-                </div>
+                <Button
+                  variant={module.enabled ? "default" : "outline"}
+                  size="sm"
+                  className="h-7 text-xs"
+                  onClick={(e) => toggleModuleEnabled(module.id, e)}
+                >
+                  {module.enabled ? "Enabled" : "Disabled"}
+                </Button>
               </div>
             </CardContent>
             <CardFooter className="p-4 pt-0 flex justify-between">
