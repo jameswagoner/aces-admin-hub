@@ -127,7 +127,6 @@ const SettingsPage = () => {
           <TabsTrigger value="departments">Departments</TabsTrigger>
           <TabsTrigger value="roles">Roles</TabsTrigger>
           <TabsTrigger value="notifications">Notifications</TabsTrigger>
-          <TabsTrigger value="integrations">Integrations</TabsTrigger>
         </TabsList>
 
         <TabsContent value="general">
@@ -270,17 +269,6 @@ const SettingsPage = () => {
           </Card>
         </TabsContent>
 
-        <TabsContent value="integrations">
-          <Card>
-            <CardHeader>
-              <CardTitle>Integrations</CardTitle>
-              <CardDescription>Connect external services</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">No integrations configured. Contact support to set up S3, email, or HRIS integrations.</p>
-            </CardContent>
-          </Card>
-        </TabsContent>
       </Tabs>
 
       <DepartmentModal
