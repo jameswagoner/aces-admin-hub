@@ -8,6 +8,7 @@ import Dashboard from "./pages/Dashboard";
 import UsersPage from "./pages/UsersPage";
 import UserDetailsPage from "./pages/UserDetailsPage";
 import ModulesPage from "./pages/ModulesPage";
+import ModuleDetailsPage from "./pages/ModuleDetailsPage";
 import CompliancePage from "./pages/CompliancePage";
 import TrainingPathsPage from "./pages/TrainingPathsPage";
 import OnboardingPage from "./pages/OnboardingPage";
@@ -30,6 +31,7 @@ const App = () => (
             <Route path="/users" element={<UsersPage />} />
             <Route path="/users/:id" element={<UserDetailsPage />} />
             <Route path="/modules" element={<ModulesPage />} />
+            <Route path="/modules/:id" element={<ModuleDetailsPage />} />
             <Route path="/compliance" element={<CompliancePage />} />
             <Route path="/training-paths" element={<TrainingPathsPage />} />
             <Route path="/onboarding" element={<OnboardingPage />} />

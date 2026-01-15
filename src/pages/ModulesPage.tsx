@@ -1,20 +1,34 @@
 import { useState } from "react";
-import { Plus, Search, Filter, MoreHorizontal, Edit, Archive, Users, Play } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Plus, Search, MoreHorizontal, Edit, Archive, Users, Play, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { FilterSelect } from "@/components/shared";
 import { AssignUsersModal } from "@/components/modules";
+import { toast } from "@/hooks/use-toast";
 
-const modules = [
-  { id: "mod_001", title: "Fire Safety Basics", category: "Fire Safety", duration: "45 min", status: "published", thumbnail: "🔥", assignedUsers: 234 },
-  { id: "mod_002", title: "OSHA Hazard Communication", category: "OSHA", duration: "60 min", status: "published", thumbnail: "⚠️", assignedUsers: 189 },
-  { id: "mod_003", title: "PPE Requirements", category: "Safety Equipment", duration: "30 min", status: "published", thumbnail: "🦺", assignedUsers: 312 },
-  { id: "mod_004", title: "Electrical Safety", category: "Electrical", duration: "50 min", status: "draft", thumbnail: "⚡", assignedUsers: 0 },
-  { id: "mod_005", title: "Ladder Safety 2026", category: "Fall Protection", duration: "35 min", status: "published", thumbnail: "🪜", assignedUsers: 156 },
-  { id: "mod_006", title: "Chemical Handling", category: "Hazmat", duration: "55 min", status: "archived", thumbnail: "🧪", assignedUsers: 98 },
+interface Module {
+  id: string;
+  title: string;
+  category: string;
+  duration: string;
+  type: "video" | "pdf";
+  enabled: boolean;
+  thumbnail: string;
+  assignedUsers: number;
+}
+
+const initialModules: Module[] = [
+  { id: "mod_001", title: "Fire Safety Basics", category: "Fire Safety", duration: "45 min", type: "video", enabled: true, thumbnail: "🔥", assignedUsers: 234 },
+  { id: "mod_002", title: "OSHA Hazard Communication", category: "OSHA", duration: "60 min", type: "pdf", enabled: true, thumbnail: "⚠️", assignedUsers: 189 },
+  { id: "mod_003", title: "PPE Requirements", category: "Safety Equipment", duration: "30 min", type: "video", enabled: true, thumbnail: "🦺", assignedUsers: 312 },
+  { id: "mod_004", title: "Electrical Safety", category: "Electrical", duration: "50 min", type: "video", enabled: false, thumbnail: "⚡", assignedUsers: 0 },
+  { id: "mod_005", title: "Ladder Safety 2026", category: "Fall Protection", duration: "35 min", type: "pdf", enabled: true, thumbnail: "🪜", assignedUsers: 156 },
+  { id: "mod_006", title: "Chemical Handling", category: "Hazmat", duration: "55 min", type: "video", enabled: false, thumbnail: "🧪", assignedUsers: 98 },
 ];
 
 const categories = [
@@ -26,9 +40,11 @@ const categories = [
 ];
 
 const ModulesPage = () => {
+  const navigate = useNavigate();
+  const [modules, setModules] = useState<Module[]>(initialModules);
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
-  const [statusFilter, setStatusFilter] = useState("all");
+  const [enabledFilter, setEnabledFilter] = useState("all");
   const [assignModalOpen, setAssignModalOpen] = useState(false);
   const [selectedModule, setSelectedModule] = useState<{ id: string; title: string } | null>(null);
 
@@ -37,9 +53,29 @@ const ModulesPage = () => {
     setAssignModalOpen(true);
   };
 
+  const toggleModuleEnabled = (moduleId: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setModules((prev) =>
+      prev.map((m) => {
+        if (m.id === moduleId) {
+          const newEnabled = !m.enabled;
+          toast({
+            title: newEnabled ? "Module enabled" : "Module disabled",
+            description: newEnabled
+              ? `${m.title} can now be assigned to users.`
+              : `${m.title} is now disabled.`,
+          });
+          return { ...m, enabled: newEnabled };
+        }
+        return m;
+      })
+    );
+  };
+
   const filteredModules = modules.filter((m) => {
     if (searchQuery && !m.title.toLowerCase().includes(searchQuery.toLowerCase())) return false;
-    if (statusFilter !== "all" && m.status !== statusFilter) return false;
+    if (enabledFilter === "enabled" && !m.enabled) return false;
+    if (enabledFilter === "disabled" && m.enabled) return false;
     return true;
   });
 
@@ -59,30 +95,80 @@ const ModulesPage = () => {
           <Input placeholder="Search modules..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-10" />
         </div>
         <FilterSelect value={categoryFilter} onChange={setCategoryFilter} options={categories} placeholder="Category" className="w-40" />
-        <FilterSelect value={statusFilter} onChange={setStatusFilter} options={[{ value: "published", label: "Published" }, { value: "draft", label: "Draft" }, { value: "archived", label: "Archived" }]} placeholder="Status" className="w-36" />
+        <FilterSelect 
+          value={enabledFilter} 
+          onChange={setEnabledFilter} 
+          options={[
+            { value: "enabled", label: "Enabled" }, 
+            { value: "disabled", label: "Disabled" }
+          ]} 
+          placeholder="Status" 
+          className="w-36" 
+        />
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {filteredModules.map((module) => (
-          <Card key={module.id} className="overflow-hidden">
+          <Card 
+            key={module.id} 
+            className={`overflow-hidden cursor-pointer transition-all hover:shadow-md ${!module.enabled ? 'opacity-60' : ''}`}
+            onClick={() => navigate(`/modules/${module.id}`)}
+          >
             <div className="h-32 bg-muted flex items-center justify-center text-5xl">{module.thumbnail}</div>
             <CardContent className="p-4">
               <div className="flex items-start justify-between">
-                <div>
-                  <h3 className="font-semibold">{module.title}</h3>
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-semibold truncate">{module.title}</h3>
                   <p className="text-sm text-muted-foreground">{module.category}</p>
                 </div>
-                <Badge variant={module.status === "published" ? "default" : module.status === "draft" ? "secondary" : "outline"}>{module.status}</Badge>
+                <div className="flex items-center gap-2">
+                  <Badge variant="outline" className="gap-1 text-xs">
+                    {module.type === "video" ? (
+                      <><Play className="h-3 w-3" /> Video</>
+                    ) : (
+                      <><FileText className="h-3 w-3" /> PDF</>
+                    )}
+                  </Badge>
+                </div>
               </div>
-              <div className="mt-3 flex items-center gap-4 text-sm text-muted-foreground">
-                <span className="flex items-center gap-1"><Play className="h-3 w-3" />{module.duration}</span>
-                <span className="flex items-center gap-1"><Users className="h-3 w-3" />{module.assignedUsers} users</span>
+              <div className="mt-3 flex items-center justify-between">
+                <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                  <span className="flex items-center gap-1"><Play className="h-3 w-3" />{module.duration}</span>
+                  <span className="flex items-center gap-1"><Users className="h-3 w-3" />{module.assignedUsers} users</span>
+                </div>
+                <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
+                  <span className="text-xs text-muted-foreground">{module.enabled ? 'On' : 'Off'}</span>
+                  <Switch 
+                    checked={module.enabled} 
+                    onCheckedChange={() => {}} 
+                    onClick={(e) => toggleModuleEnabled(module.id, e)}
+                  />
+                </div>
               </div>
             </CardContent>
             <CardFooter className="p-4 pt-0 flex justify-between">
-              <Button variant="outline" size="sm" onClick={() => openAssignModal(module.id, module.title)}><Users className="h-4 w-4 mr-1" />Assign</Button>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={(e) => {
+                  e.stopPropagation();
+                  openAssignModal(module.id, module.title);
+                }}
+                disabled={!module.enabled}
+              >
+                <Users className="h-4 w-4 mr-1" />Assign
+              </Button>
               <DropdownMenu>
-                <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" className="h-8 w-8"><MoreHorizontal className="h-4 w-4" /></Button></DropdownMenuTrigger>
+                <DropdownMenuTrigger asChild>
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="h-8 w-8"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <MoreHorizontal className="h-4 w-4" />
+                  </Button>
+                </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem><Edit className="h-4 w-4 mr-2" />Edit</DropdownMenuItem>
                   <DropdownMenuItem><Archive className="h-4 w-4 mr-2" />Archive</DropdownMenuItem>
