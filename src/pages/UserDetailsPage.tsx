@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Mail, Phone, Building, Calendar, BookOpen, Award, Edit } from "lucide-react";
+import { ArrowLeft, Mail, Phone, Building, Calendar, BookOpen, Award, Edit, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -7,6 +8,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
+import { AssignModulesModal } from "@/components/users";
 
 // Mock user data - in real app would fetch by ID
 const mockUsers = [
@@ -31,6 +33,7 @@ const assignedModules = [
 const UserDetailsPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [assignModalOpen, setAssignModalOpen] = useState(false);
 
   const user = mockUsers.find((u) => u.id === id);
 
@@ -95,11 +98,22 @@ const UserDetailsPage = () => {
           <h1 className="text-2xl font-bold">User Details</h1>
           <p className="text-muted-foreground">View and manage user information</p>
         </div>
+        <Button onClick={() => setAssignModalOpen(true)}>
+          <Plus className="h-4 w-4 mr-2" />
+          Assign Training
+        </Button>
         <Button variant="outline">
           <Edit className="h-4 w-4 mr-2" />
           Edit User
         </Button>
       </div>
+
+      <AssignModulesModal
+        open={assignModalOpen}
+        onOpenChange={setAssignModalOpen}
+        userName={`${user.firstName} ${user.lastName}`}
+        userId={user.id}
+      />
 
       <div className="grid gap-6 md:grid-cols-3">
         {/* User Profile Card */}
