@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Plus, Search, MoreHorizontal, Edit, Archive, Users, Play, FileText, Power } from "lucide-react";
+import { Search, MoreHorizontal, Edit, Archive, Users, Play, FileText, Power, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -45,8 +45,11 @@ const ModulesPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [enabledFilter, setEnabledFilter] = useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
   const [assignModalOpen, setAssignModalOpen] = useState(false);
   const [selectedModule, setSelectedModule] = useState<{ id: string; title: string } | null>(null);
+
+  const itemsPerPage = 6;
 
   const openAssignModal = (moduleId: string, moduleTitle: string) => {
     setSelectedModule({ id: moduleId, title: moduleTitle });
@@ -79,6 +82,23 @@ const ModulesPage = () => {
     return true;
   });
 
+  const totalPages = Math.ceil(filteredModules.length / itemsPerPage);
+  const paginatedModules = filteredModules.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  // Reset to page 1 when filters change
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    setCurrentPage(1);
+  };
+
+  const handleEnabledFilterChange = (value: string) => {
+    setEnabledFilter(value);
+    setCurrentPage(1);
+  };
+
   return (
     <div className="space-y-6">
       <div>
@@ -89,12 +109,12 @@ const ModulesPage = () => {
       <div className="flex items-center gap-4">
         <div className="relative flex-1 max-w-md">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input placeholder="Search modules..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-10" />
+          <Input placeholder="Search modules..." value={searchQuery} onChange={(e) => handleSearchChange(e.target.value)} className="pl-10" />
         </div>
         <FilterSelect value={categoryFilter} onChange={setCategoryFilter} options={categories} placeholder="Category" className="w-40" />
         <FilterSelect 
           value={enabledFilter} 
-          onChange={setEnabledFilter} 
+          onChange={handleEnabledFilterChange} 
           options={[
             { value: "enabled", label: "Enabled" }, 
             { value: "disabled", label: "Disabled" }
@@ -105,7 +125,7 @@ const ModulesPage = () => {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {filteredModules.map((module) => (
+        {paginatedModules.map((module) => (
           <Card 
             key={module.id} 
             className="overflow-hidden cursor-pointer transition-all hover:shadow-md"
@@ -173,6 +193,48 @@ const ModulesPage = () => {
           </Card>
         ))}
       </div>
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between border-t pt-4">
+          <p className="text-sm text-muted-foreground">
+            Showing {((currentPage - 1) * itemsPerPage) + 1} to {Math.min(currentPage * itemsPerPage, filteredModules.length)} of {filteredModules.length} modules
+          </p>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              disabled={currentPage === 1}
+            >
+              <ChevronLeft className="h-4 w-4 mr-1" />
+              Previous
+            </Button>
+            <div className="flex items-center gap-1">
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                <Button
+                  key={page}
+                  variant={currentPage === page ? "default" : "outline"}
+                  size="sm"
+                  className="w-8 h-8 p-0"
+                  onClick={() => setCurrentPage(page)}
+                >
+                  {page}
+                </Button>
+              ))}
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+              disabled={currentPage === totalPages}
+            >
+              Next
+              <ChevronRight className="h-4 w-4 ml-1" />
+            </Button>
+          </div>
+        </div>
+      )}
 
       {selectedModule && (
         <AssignUsersModal
