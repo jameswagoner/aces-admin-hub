@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Plus, Search, MoreHorizontal, Edit, Archive, Users, Play, FileText } from "lucide-react";
+import { Plus, Search, MoreHorizontal, Edit, Archive, Users, Play, FileText, Power } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -131,34 +131,21 @@ const ModulesPage = () => {
                   </Badge>
                 </div>
               </div>
-              <div className="mt-3 flex items-center justify-between">
-                <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                  {module.type === "video" && (
-                    <span className="flex items-center gap-1"><Play className="h-3 w-3" />{module.duration}</span>
-                  )}
-                  <span className="flex items-center gap-1"><Users className="h-3 w-3" />{module.assignedUsers} users</span>
-                </div>
-                <Button
-                  variant={module.enabled ? "default" : "outline"}
-                  size="sm"
-                  className="h-7 text-xs"
-                  onClick={(e) => toggleModuleEnabled(module.id, e)}
-                >
-                  {module.enabled ? "Enabled" : "Disabled"}
-                </Button>
+              <div className="mt-3 flex items-center gap-4 text-sm text-muted-foreground">
+                {module.type === "video" && (
+                  <span className="flex items-center gap-1"><Play className="h-3 w-3" />{module.duration}</span>
+                )}
+                <span className="flex items-center gap-1"><Users className="h-3 w-3" />{module.assignedUsers} users</span>
               </div>
             </CardContent>
             <CardFooter className="p-4 pt-0 flex justify-between">
-              <Button 
-                variant="outline" 
-                size="sm" 
-                onClick={(e) => {
-                  e.stopPropagation();
-                  openAssignModal(module.id, module.title);
-                }}
-                disabled={!module.enabled}
+              <Button
+                variant={module.enabled ? "outline" : "default"}
+                size="sm"
+                onClick={(e) => toggleModuleEnabled(module.id, e)}
               >
-                <Users className="h-4 w-4 mr-1" />Assign
+                <Power className="h-4 w-4 mr-1" />
+                {module.enabled ? "Disable" : "Enable"}
               </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -172,6 +159,15 @@ const ModulesPage = () => {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
+                  <DropdownMenuItem 
+                    disabled={!module.enabled}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openAssignModal(module.id, module.title);
+                    }}
+                  >
+                    <Users className="h-4 w-4 mr-2" />Assign Users
+                  </DropdownMenuItem>
                   <DropdownMenuItem><Edit className="h-4 w-4 mr-2" />Edit</DropdownMenuItem>
                   <DropdownMenuItem><Archive className="h-4 w-4 mr-2" />Archive</DropdownMenuItem>
                 </DropdownMenuContent>
