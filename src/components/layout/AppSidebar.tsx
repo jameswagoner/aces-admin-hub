@@ -2,11 +2,8 @@ import {
   Home, 
   Users, 
   PlayCircle, 
-  CheckCircle, 
-  GitBranch, 
   UserPlus, 
   FileText, 
-  Tag, 
   Settings,
   ChevronLeft,
   Shield
@@ -30,11 +27,8 @@ const menuItems = [
   { title: "Dashboard", url: "/", icon: Home },
   { title: "Users", url: "/users", icon: Users },
   { title: "Training Modules", url: "/modules", icon: PlayCircle },
-  { title: "Compliance", url: "/compliance", icon: CheckCircle },
-  { title: "Training Paths", url: "/training-paths", icon: GitBranch },
   { title: "Onboarding", url: "/onboarding", icon: UserPlus },
   { title: "Reports", url: "/reports", icon: FileText },
-  { title: "Categories", url: "/categories", icon: Tag },
   { title: "Settings", url: "/settings", icon: Settings },
 ];
 
