@@ -111,7 +111,7 @@ const ModulesPage = () => {
         {filteredModules.map((module) => (
           <Card 
             key={module.id} 
-            className={`overflow-hidden cursor-pointer transition-all hover:shadow-md ${!module.enabled ? 'opacity-60' : ''}`}
+            className="overflow-hidden cursor-pointer transition-all hover:shadow-md"
             onClick={() => navigate(`/modules/${module.id}`)}
           >
             <div className="h-32 bg-muted flex items-center justify-center text-5xl">{module.thumbnail}</div>
