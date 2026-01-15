@@ -6,6 +6,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { FilterSelect } from "@/components/shared";
+import { AssignUsersModal } from "@/components/modules";
 
 const modules = [
   { id: "mod_001", title: "Fire Safety Basics", category: "Fire Safety", duration: "45 min", status: "published", thumbnail: "🔥", assignedUsers: 234 },
@@ -28,6 +29,13 @@ const ModulesPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [assignModalOpen, setAssignModalOpen] = useState(false);
+  const [selectedModule, setSelectedModule] = useState<{ id: string; title: string } | null>(null);
+
+  const openAssignModal = (moduleId: string, moduleTitle: string) => {
+    setSelectedModule({ id: moduleId, title: moduleTitle });
+    setAssignModalOpen(true);
+  };
 
   const filteredModules = modules.filter((m) => {
     if (searchQuery && !m.title.toLowerCase().includes(searchQuery.toLowerCase())) return false;
@@ -72,7 +80,7 @@ const ModulesPage = () => {
               </div>
             </CardContent>
             <CardFooter className="p-4 pt-0 flex justify-between">
-              <Button variant="outline" size="sm"><Users className="h-4 w-4 mr-1" />Assign</Button>
+              <Button variant="outline" size="sm" onClick={() => openAssignModal(module.id, module.title)}><Users className="h-4 w-4 mr-1" />Assign</Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" className="h-8 w-8"><MoreHorizontal className="h-4 w-4" /></Button></DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
@@ -84,6 +92,15 @@ const ModulesPage = () => {
           </Card>
         ))}
       </div>
+
+      {selectedModule && (
+        <AssignUsersModal
+          open={assignModalOpen}
+          onOpenChange={setAssignModalOpen}
+          moduleId={selectedModule.id}
+          moduleTitle={selectedModule.title}
+        />
+      )}
     </div>
   );
 };

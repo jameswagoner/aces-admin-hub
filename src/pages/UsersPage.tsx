@@ -32,7 +32,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { SearchInput, FilterSelect, DataTablePagination, EmptyState } from "@/components/shared";
-import { AddUserModal, CSVImportModal } from "@/components/users";
+import { AddUserModal, CSVImportModal, AssignModulesModal } from "@/components/users";
 import { useDataTable } from "@/hooks/useDataTable";
 import { cn } from "@/lib/utils";
 
@@ -87,9 +87,29 @@ const UsersPage = () => {
   const navigate = useNavigate();
   const [addUserOpen, setAddUserOpen] = useState(false);
   const [csvImportOpen, setCSVImportOpen] = useState(false);
+  const [assignModulesOpen, setAssignModulesOpen] = useState(false);
+  const [selectedUser, setSelectedUser] = useState<{ id: string; name: string } | null>(null);
   const [departmentFilter, setDepartmentFilter] = useState("all");
   const [roleFilter, setRoleFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
+
+  const openAssignModules = (userId: string, userName: string) => {
+    setSelectedUser({ id: userId, name: userName });
+    setAssignModulesOpen(true);
+  };
+
+  const openBulkAssign = () => {
+    // For bulk assign, use first selected user's name as placeholder
+    const firstSelectedId = Array.from(selectedRows)[0];
+    const firstUser = mockUsers.find(u => u.id === firstSelectedId);
+    if (firstUser) {
+      setSelectedUser({ 
+        id: "bulk", 
+        name: `${selectedRows.size} selected user(s)` 
+      });
+      setAssignModulesOpen(true);
+    }
+  };
 
   const filteredByFilters = mockUsers.filter((user) => {
     if (departmentFilter !== "all" && user.department.toLowerCase() !== departmentFilter) return false;
@@ -190,7 +210,7 @@ const UsersPage = () => {
             <span className="text-sm text-muted-foreground">
               {selectedRows.size} selected
             </span>
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" onClick={openBulkAssign}>
               <BookOpen className="h-4 w-4 mr-2" />
               Assign Training
             </Button>
@@ -314,7 +334,7 @@ const UsersPage = () => {
                           <Edit className="h-4 w-4 mr-2" />
                           Edit User
                         </DropdownMenuItem>
-                        <DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => openAssignModules(user.id, `${user.firstName} ${user.lastName}`)}>
                           <BookOpen className="h-4 w-4 mr-2" />
                           Assign Training
                         </DropdownMenuItem>
@@ -343,6 +363,14 @@ const UsersPage = () => {
 
       <AddUserModal open={addUserOpen} onOpenChange={setAddUserOpen} />
       <CSVImportModal open={csvImportOpen} onOpenChange={setCSVImportOpen} />
+      {selectedUser && (
+        <AssignModulesModal
+          open={assignModulesOpen}
+          onOpenChange={setAssignModulesOpen}
+          userId={selectedUser.id}
+          userName={selectedUser.name}
+        />
+      )}
     </div>
   );
 };
