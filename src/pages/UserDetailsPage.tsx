@@ -8,7 +8,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
-import { AssignModulesModal } from "@/components/users";
+import { AssignModulesModal, EditUserModal } from "@/components/users";
 
 // Mock user data - in real app would fetch by ID
 const mockUsers = [
@@ -34,6 +34,7 @@ const UserDetailsPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [assignModalOpen, setAssignModalOpen] = useState(false);
+  const [editModalOpen, setEditModalOpen] = useState(false);
 
   const user = mockUsers.find((u) => u.id === id);
 
@@ -102,11 +103,17 @@ const UserDetailsPage = () => {
           <Plus className="h-4 w-4 mr-2" />
           Assign Training
         </Button>
-        <Button variant="outline">
+        <Button variant="outline" onClick={() => setEditModalOpen(true)}>
           <Edit className="h-4 w-4 mr-2" />
           Edit User
         </Button>
       </div>
+
+      <EditUserModal
+        open={editModalOpen}
+        onOpenChange={setEditModalOpen}
+        user={user ? { ...user, completedModules: undefined, totalModules: undefined } as any : null}
+      />
 
       <AssignModulesModal
         open={assignModalOpen}
