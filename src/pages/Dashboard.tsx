@@ -2,7 +2,6 @@ import { Users, BookOpen, TrendingUp, AlertTriangle } from "lucide-react";
 import {
   StatsCard,
   CompletionsChart,
-  DepartmentChart,
   AlertsPanel,
   ActivityFeed,
   QuickActions,
@@ -47,10 +46,7 @@ const Dashboard = () => {
       </div>
 
       {/* Charts Row */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        <CompletionsChart />
-        <DepartmentChart />
-      </div>
+      <CompletionsChart />
 
       {/* Bottom Row */}
       <div className="grid gap-6 lg:grid-cols-3">
