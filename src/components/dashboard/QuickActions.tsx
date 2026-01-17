@@ -45,8 +45,8 @@ export function QuickActions() {
               <div className="flex items-center gap-3">
                 <action.icon className="h-5 w-5" />
                 <div className="text-left">
-                  <p className="font-medium">{action.title}</p>
-                  <p className="text-xs text-muted-foreground font-normal">
+                  <p className="font-semibold">{action.title}</p>
+                  <p className="text-xs text-primary-foreground/80 font-normal">
                     {action.description}
                   </p>
                 </div>
