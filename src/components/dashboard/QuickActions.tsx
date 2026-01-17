@@ -46,7 +46,11 @@ export function QuickActions() {
                 <action.icon className="h-5 w-5" />
                 <div className="text-left">
                   <p className="font-semibold">{action.title}</p>
-                  <p className="text-xs text-primary-foreground/80 font-normal">
+                  <p className={`text-xs font-normal ${
+                    action.variant === "default" 
+                      ? "text-primary-foreground/80" 
+                      : "text-foreground/70"
+                  }`}>
                     {action.description}
                   </p>
                 </div>
