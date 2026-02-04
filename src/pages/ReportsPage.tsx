@@ -5,8 +5,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 const templates = [
   { name: "Compliance Audit Report", description: "Full compliance status across all departments" },
   { name: "User Completion Summary", description: "Individual training completion details" },
-  { name: "Training by Category", description: "Breakdown of training by OSHA categories" },
-  { name: "Certificate Tracking", description: "Track issued and expiring certifications" },
 ];
 
 const ReportsPage = () => {
