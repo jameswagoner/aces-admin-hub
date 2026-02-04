@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 const templates = [
-  { name: "Compliance Audit Report", description: "Full compliance status across all departments" },
-  { name: "User Completion Summary", description: "Individual training completion details" },
+  { name: "User Completion Report", description: "Full compliance status across all departments" },
+  { name: "Form Submissions", description: "Individual training completion details" },
 ];
 
 const ReportsPage = () => {
