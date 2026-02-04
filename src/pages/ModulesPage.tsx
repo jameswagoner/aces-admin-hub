@@ -161,15 +161,7 @@ const ModulesPage = () => {
                 <span className="flex items-center gap-1"><Users className="h-3 w-3" />{module.assignedUsers} users</span>
               </div>
             </CardContent>
-            <CardFooter className="p-4 pt-0 flex justify-between">
-              <Button
-                variant={module.enabled ? "outline" : "default"}
-                size="sm"
-                onClick={(e) => toggleModuleEnabled(module.id, e)}
-              >
-                <Power className="h-4 w-4 mr-1" />
-                {module.enabled ? "Disable" : "Enable"}
-              </Button>
+            <CardFooter className="p-4 pt-0 flex justify-end">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button 
