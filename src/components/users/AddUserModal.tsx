@@ -25,7 +25,7 @@ interface AddUserModalProps {
 }
 
 const departments = ["Operations", "Engineering", "Sales", "Marketing", "HR", "Finance"];
-const roles = ["Employee", "Manager", "Supervisor", "Admin"];
+const jobTitles = ["Software Engineer", "Sales Representative", "Marketing Manager", "HR Coordinator", "Financial Analyst", "Operations Manager", "Project Manager", "Business Analyst"];
 
 export function AddUserModal({ open, onOpenChange }: AddUserModalProps) {
   const { toast } = useToast();
@@ -37,7 +37,7 @@ export function AddUserModal({ open, onOpenChange }: AddUserModalProps) {
     phone: "",
     employeeId: "",
     department: "",
-    role: "",
+    jobTitle: "",
     hireDate: "",
   });
 
@@ -62,7 +62,7 @@ export function AddUserModal({ open, onOpenChange }: AddUserModalProps) {
       phone: "",
       employeeId: "",
       department: "",
-      role: "",
+      jobTitle: "",
       hireDate: "",
     });
   };
@@ -148,18 +148,18 @@ export function AddUserModal({ open, onOpenChange }: AddUserModalProps) {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="role">Role</Label>
+                <Label htmlFor="jobTitle">Job Title</Label>
                 <Select
-                  value={formData.role}
-                  onValueChange={(value) => setFormData({ ...formData, role: value })}
+                  value={formData.jobTitle}
+                  onValueChange={(value) => setFormData({ ...formData, jobTitle: value })}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Select role" />
+                    <SelectValue placeholder="Select job title" />
                   </SelectTrigger>
                   <SelectContent>
-                    {roles.map((role) => (
-                      <SelectItem key={role} value={role.toLowerCase()}>
-                        {role}
+                    {jobTitles.map((title) => (
+                      <SelectItem key={title} value={title.toLowerCase()}>
+                        {title}
                       </SelectItem>
                     ))}
                   </SelectContent>

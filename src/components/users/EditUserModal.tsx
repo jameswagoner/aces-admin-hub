@@ -27,7 +27,7 @@ interface User {
   phone: string;
   employeeId: string;
   department: string;
-  role: string;
+  jobTitle: string;
   status: "active" | "inactive" | "pending";
   hireDate: string;
 }
@@ -40,7 +40,7 @@ interface EditUserModalProps {
 }
 
 const departments = ["Operations", "Engineering", "Sales", "Marketing", "HR", "Finance"];
-const roles = ["Employee", "Manager", "Supervisor", "Admin"];
+const jobTitles = ["Software Engineer", "Sales Representative", "Marketing Manager", "HR Coordinator", "Financial Analyst", "Operations Manager", "Project Manager", "Business Analyst"];
 const statuses = ["active", "inactive", "pending"] as const;
 
 export function EditUserModal({ open, onOpenChange, user, onSave }: EditUserModalProps) {
@@ -53,7 +53,7 @@ export function EditUserModal({ open, onOpenChange, user, onSave }: EditUserModa
     phone: "",
     employeeId: "",
     department: "",
-    role: "",
+    jobTitle: "",
     status: "active" as "active" | "inactive" | "pending",
     hireDate: "",
   });
@@ -67,7 +67,7 @@ export function EditUserModal({ open, onOpenChange, user, onSave }: EditUserModa
         phone: user.phone,
         employeeId: user.employeeId,
         department: user.department.toLowerCase(),
-        role: user.role.toLowerCase(),
+        jobTitle: user.jobTitle.toLowerCase(),
         status: user.status,
         hireDate: user.hireDate,
       });
@@ -87,7 +87,7 @@ export function EditUserModal({ open, onOpenChange, user, onSave }: EditUserModa
       ...user,
       ...formData,
       department: formData.department.charAt(0).toUpperCase() + formData.department.slice(1),
-      role: formData.role.charAt(0).toUpperCase() + formData.role.slice(1),
+      jobTitle: formData.jobTitle,
     };
     
     onSave?.(updatedUser);
@@ -182,18 +182,18 @@ export function EditUserModal({ open, onOpenChange, user, onSave }: EditUserModa
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="role">Role</Label>
+                <Label htmlFor="jobTitle">Job Title</Label>
                 <Select
-                  value={formData.role}
-                  onValueChange={(value) => setFormData({ ...formData, role: value })}
+                  value={formData.jobTitle}
+                  onValueChange={(value) => setFormData({ ...formData, jobTitle: value })}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Select role" />
+                    <SelectValue placeholder="Select job title" />
                   </SelectTrigger>
                   <SelectContent>
-                    {roles.map((role) => (
-                      <SelectItem key={role} value={role.toLowerCase()}>
-                        {role}
+                    {jobTitles.map((title) => (
+                      <SelectItem key={title} value={title.toLowerCase()}>
+                        {title}
                       </SelectItem>
                     ))}
                   </SelectContent>

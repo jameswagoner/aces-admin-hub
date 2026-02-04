@@ -12,14 +12,14 @@ import { AssignModulesModal, EditUserModal } from "@/components/users";
 
 // Mock user data - in real app would fetch by ID
 const mockUsers = [
-  { id: "usr_001", firstName: "John", lastName: "Smith", email: "john.smith@company.com", phone: "+1 555-0101", employeeId: "EMP001", department: "Operations", role: "Employee", status: "active" as const, completedModules: 12, totalModules: 15, hireDate: "2024-03-15" },
-  { id: "usr_002", firstName: "Sarah", lastName: "Johnson", email: "sarah.j@company.com", phone: "+1 555-0102", employeeId: "EMP002", department: "Engineering", role: "Manager", status: "active" as const, completedModules: 8, totalModules: 10, hireDate: "2023-11-01" },
-  { id: "usr_003", firstName: "Mike", lastName: "Wilson", email: "m.wilson@company.com", phone: "+1 555-0103", employeeId: "EMP003", department: "Sales", role: "Employee", status: "inactive" as const, completedModules: 5, totalModules: 12, hireDate: "2024-01-20" },
-  { id: "usr_004", firstName: "Emily", lastName: "Davis", email: "emily.davis@company.com", phone: "+1 555-0104", employeeId: "EMP004", department: "Marketing", role: "Supervisor", status: "active" as const, completedModules: 10, totalModules: 10, hireDate: "2023-08-10" },
-  { id: "usr_005", firstName: "James", lastName: "Brown", email: "james.b@company.com", phone: "+1 555-0105", employeeId: "EMP005", department: "HR", role: "Manager", status: "pending" as const, completedModules: 0, totalModules: 8, hireDate: "2026-01-05" },
-  { id: "usr_006", firstName: "Lisa", lastName: "Anderson", email: "l.anderson@company.com", phone: "+1 555-0106", employeeId: "EMP006", department: "Finance", role: "Employee", status: "active" as const, completedModules: 7, totalModules: 9, hireDate: "2024-06-12" },
-  { id: "usr_007", firstName: "Robert", lastName: "Taylor", email: "r.taylor@company.com", phone: "+1 555-0107", employeeId: "EMP007", department: "Operations", role: "Supervisor", status: "active" as const, completedModules: 14, totalModules: 15, hireDate: "2022-09-01" },
-  { id: "usr_008", firstName: "Jennifer", lastName: "Martinez", email: "j.martinez@company.com", phone: "+1 555-0108", employeeId: "EMP008", department: "Engineering", role: "Employee", status: "active" as const, completedModules: 6, totalModules: 10, hireDate: "2024-04-18" },
+  { id: "usr_001", firstName: "John", lastName: "Smith", email: "john.smith@company.com", phone: "+1 555-0101", employeeId: "EMP001", department: "Operations", jobTitle: "Operations Manager", status: "active" as const, completedModules: 12, totalModules: 15, hireDate: "2024-03-15" },
+  { id: "usr_002", firstName: "Sarah", lastName: "Johnson", email: "sarah.j@company.com", phone: "+1 555-0102", employeeId: "EMP002", department: "Engineering", jobTitle: "Software Engineer", status: "active" as const, completedModules: 8, totalModules: 10, hireDate: "2023-11-01" },
+  { id: "usr_003", firstName: "Mike", lastName: "Wilson", email: "m.wilson@company.com", phone: "+1 555-0103", employeeId: "EMP003", department: "Sales", jobTitle: "Sales Representative", status: "inactive" as const, completedModules: 5, totalModules: 12, hireDate: "2024-01-20" },
+  { id: "usr_004", firstName: "Emily", lastName: "Davis", email: "emily.davis@company.com", phone: "+1 555-0104", employeeId: "EMP004", department: "Marketing", jobTitle: "Marketing Manager", status: "active" as const, completedModules: 10, totalModules: 10, hireDate: "2023-08-10" },
+  { id: "usr_005", firstName: "James", lastName: "Brown", email: "james.b@company.com", phone: "+1 555-0105", employeeId: "EMP005", department: "HR", jobTitle: "HR Coordinator", status: "pending" as const, completedModules: 0, totalModules: 8, hireDate: "2026-01-05" },
+  { id: "usr_006", firstName: "Lisa", lastName: "Anderson", email: "l.anderson@company.com", phone: "+1 555-0106", employeeId: "EMP006", department: "Finance", jobTitle: "Financial Analyst", status: "active" as const, completedModules: 7, totalModules: 9, hireDate: "2024-06-12" },
+  { id: "usr_007", firstName: "Robert", lastName: "Taylor", email: "r.taylor@company.com", phone: "+1 555-0107", employeeId: "EMP007", department: "Operations", jobTitle: "Project Manager", status: "active" as const, completedModules: 14, totalModules: 15, hireDate: "2022-09-01" },
+  { id: "usr_008", firstName: "Jennifer", lastName: "Martinez", email: "j.martinez@company.com", phone: "+1 555-0108", employeeId: "EMP008", department: "Engineering", jobTitle: "Business Analyst", status: "active" as const, completedModules: 6, totalModules: 10, hireDate: "2024-04-18" },
 ];
 
 const assignedModules = [
@@ -135,7 +135,7 @@ const UserDetailsPage = () => {
               <h2 className="text-xl font-semibold">
                 {user.firstName} {user.lastName}
               </h2>
-              <p className="text-muted-foreground">{user.role}</p>
+              <p className="text-muted-foreground">{user.jobTitle}</p>
               <div className="mt-2">{getStatusBadge(user.status)}</div>
             </div>
 

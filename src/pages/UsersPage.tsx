@@ -43,7 +43,7 @@ interface User {
   email: string;
   employeeId: string;
   department: string;
-  role: string;
+  jobTitle: string;
   status: "active" | "inactive" | "pending";
   completedModules: number;
   totalModules: number;
@@ -51,14 +51,14 @@ interface User {
 }
 
 const mockUsers: User[] = [
-  { id: "usr_001", firstName: "John", lastName: "Smith", email: "john.smith@company.com", employeeId: "EMP001", department: "Operations", role: "Employee", status: "active", completedModules: 12, totalModules: 15, hireDate: "2024-03-15" },
-  { id: "usr_002", firstName: "Sarah", lastName: "Johnson", email: "sarah.j@company.com", employeeId: "EMP002", department: "Engineering", role: "Manager", status: "active", completedModules: 8, totalModules: 10, hireDate: "2023-11-01" },
-  { id: "usr_003", firstName: "Mike", lastName: "Wilson", email: "m.wilson@company.com", employeeId: "EMP003", department: "Sales", role: "Employee", status: "inactive", completedModules: 5, totalModules: 12, hireDate: "2024-01-20" },
-  { id: "usr_004", firstName: "Emily", lastName: "Davis", email: "emily.davis@company.com", employeeId: "EMP004", department: "Marketing", role: "Supervisor", status: "active", completedModules: 10, totalModules: 10, hireDate: "2023-08-10" },
-  { id: "usr_005", firstName: "James", lastName: "Brown", email: "james.b@company.com", employeeId: "EMP005", department: "HR", role: "Manager", status: "pending", completedModules: 0, totalModules: 8, hireDate: "2026-01-05" },
-  { id: "usr_006", firstName: "Lisa", lastName: "Anderson", email: "l.anderson@company.com", employeeId: "EMP006", department: "Finance", role: "Employee", status: "active", completedModules: 7, totalModules: 9, hireDate: "2024-06-12" },
-  { id: "usr_007", firstName: "Robert", lastName: "Taylor", email: "r.taylor@company.com", employeeId: "EMP007", department: "Operations", role: "Supervisor", status: "active", completedModules: 14, totalModules: 15, hireDate: "2022-09-01" },
-  { id: "usr_008", firstName: "Jennifer", lastName: "Martinez", email: "j.martinez@company.com", employeeId: "EMP008", department: "Engineering", role: "Employee", status: "active", completedModules: 6, totalModules: 10, hireDate: "2024-04-18" },
+  { id: "usr_001", firstName: "John", lastName: "Smith", email: "john.smith@company.com", employeeId: "EMP001", department: "Operations", jobTitle: "Operations Manager", status: "active", completedModules: 12, totalModules: 15, hireDate: "2024-03-15" },
+  { id: "usr_002", firstName: "Sarah", lastName: "Johnson", email: "sarah.j@company.com", employeeId: "EMP002", department: "Engineering", jobTitle: "Software Engineer", status: "active", completedModules: 8, totalModules: 10, hireDate: "2023-11-01" },
+  { id: "usr_003", firstName: "Mike", lastName: "Wilson", email: "m.wilson@company.com", employeeId: "EMP003", department: "Sales", jobTitle: "Sales Representative", status: "inactive", completedModules: 5, totalModules: 12, hireDate: "2024-01-20" },
+  { id: "usr_004", firstName: "Emily", lastName: "Davis", email: "emily.davis@company.com", employeeId: "EMP004", department: "Marketing", jobTitle: "Marketing Manager", status: "active", completedModules: 10, totalModules: 10, hireDate: "2023-08-10" },
+  { id: "usr_005", firstName: "James", lastName: "Brown", email: "james.b@company.com", employeeId: "EMP005", department: "HR", jobTitle: "HR Coordinator", status: "pending", completedModules: 0, totalModules: 8, hireDate: "2026-01-05" },
+  { id: "usr_006", firstName: "Lisa", lastName: "Anderson", email: "l.anderson@company.com", employeeId: "EMP006", department: "Finance", jobTitle: "Financial Analyst", status: "active", completedModules: 7, totalModules: 9, hireDate: "2024-06-12" },
+  { id: "usr_007", firstName: "Robert", lastName: "Taylor", email: "r.taylor@company.com", employeeId: "EMP007", department: "Operations", jobTitle: "Project Manager", status: "active", completedModules: 14, totalModules: 15, hireDate: "2022-09-01" },
+  { id: "usr_008", firstName: "Jennifer", lastName: "Martinez", email: "j.martinez@company.com", employeeId: "EMP008", department: "Engineering", jobTitle: "Business Analyst", status: "active", completedModules: 6, totalModules: 10, hireDate: "2024-04-18" },
 ];
 
 const departments = [
@@ -70,11 +70,15 @@ const departments = [
   { value: "finance", label: "Finance" },
 ];
 
-const roles = [
-  { value: "employee", label: "Employee" },
-  { value: "manager", label: "Manager" },
-  { value: "supervisor", label: "Supervisor" },
-  { value: "admin", label: "Admin" },
+const jobTitles = [
+  { value: "software engineer", label: "Software Engineer" },
+  { value: "sales representative", label: "Sales Representative" },
+  { value: "marketing manager", label: "Marketing Manager" },
+  { value: "hr coordinator", label: "HR Coordinator" },
+  { value: "financial analyst", label: "Financial Analyst" },
+  { value: "operations manager", label: "Operations Manager" },
+  { value: "project manager", label: "Project Manager" },
+  { value: "business analyst", label: "Business Analyst" },
 ];
 
 const statuses = [
@@ -90,7 +94,7 @@ const UsersPage = () => {
   const [assignModulesOpen, setAssignModulesOpen] = useState(false);
   const [selectedUser, setSelectedUser] = useState<{ id: string; name: string } | null>(null);
   const [departmentFilter, setDepartmentFilter] = useState("all");
-  const [roleFilter, setRoleFilter] = useState("all");
+  const [jobTitleFilter, setJobTitleFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
 
   const openAssignModules = (userId: string, userName: string) => {
@@ -113,7 +117,7 @@ const UsersPage = () => {
 
   const filteredByFilters = mockUsers.filter((user) => {
     if (departmentFilter !== "all" && user.department.toLowerCase() !== departmentFilter) return false;
-    if (roleFilter !== "all" && user.role.toLowerCase() !== roleFilter) return false;
+    if (jobTitleFilter !== "all" && user.jobTitle.toLowerCase() !== jobTitleFilter) return false;
     if (statusFilter !== "all" && user.status !== statusFilter) return false;
     return true;
   });
@@ -192,11 +196,11 @@ const UsersPage = () => {
           className="w-40"
         />
         <FilterSelect
-          value={roleFilter}
-          onChange={setRoleFilter}
-          options={roles}
-          placeholder="Role"
-          className="w-36"
+          value={jobTitleFilter}
+          onChange={setJobTitleFilter}
+          options={jobTitles}
+          placeholder="Job Title"
+          className="w-44"
         />
         <FilterSelect
           value={statusFilter}
@@ -254,7 +258,7 @@ const UsersPage = () => {
                   <ArrowUpDown className="ml-2 h-4 w-4" />
                 </Button>
               </TableHead>
-              <TableHead>Role</TableHead>
+              <TableHead>Job Title</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Training Progress</TableHead>
               <TableHead className="w-12"></TableHead>
@@ -301,7 +305,7 @@ const UsersPage = () => {
                   </TableCell>
                   <TableCell className="text-muted-foreground">{user.employeeId}</TableCell>
                   <TableCell>{user.department}</TableCell>
-                  <TableCell>{user.role}</TableCell>
+                  <TableCell>{user.jobTitle}</TableCell>
                   <TableCell>{getStatusBadge(user.status)}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">

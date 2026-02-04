@@ -46,16 +46,16 @@ export function RoleModal({ open, onOpenChange, role, onSave }: RoleModalProps) 
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{role ? "Edit Role" : "Add Role"}</DialogTitle>
+          <DialogTitle>{role ? "Edit Job Title" : "Add Job Title"}</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="name">Name</Label>
+            <Label htmlFor="name">Title</Label>
             <Input
               id="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Enter role name"
+              placeholder="Enter job title"
               required
             />
           </div>
@@ -65,7 +65,7 @@ export function RoleModal({ open, onOpenChange, role, onSave }: RoleModalProps) 
               id="description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Enter role description"
+              placeholder="Enter job title description"
               rows={3}
             />
           </div>
@@ -73,7 +73,7 @@ export function RoleModal({ open, onOpenChange, role, onSave }: RoleModalProps) 
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               Cancel
             </Button>
-            <Button type="submit">{role ? "Save Changes" : "Create Role"}</Button>
+            <Button type="submit">{role ? "Save Changes" : "Create Job Title"}</Button>
           </DialogFooter>
         </form>
       </DialogContent>
