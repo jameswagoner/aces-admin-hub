@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search, Play, FileText, MoreHorizontal, Download, Eye, Trash2, Upload, ChevronLeft, ChevronRight } from "lucide-react";
+import { Search, Play, FileText, MoreHorizontal, Download, Eye, Trash2, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
@@ -89,15 +89,9 @@ const ContentLibraryPage = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold">Content Library</h1>
-          <p className="text-muted-foreground">Manage videos and documents for training modules</p>
-        </div>
-        <Button>
-          <Upload className="h-4 w-4 mr-2" />
-          Upload Content
-        </Button>
+      <div>
+        <h1 className="text-2xl font-bold">Content Library</h1>
+        <p className="text-muted-foreground">Manage videos and documents for training modules</p>
       </div>
 
       <div className="flex items-center gap-4">
