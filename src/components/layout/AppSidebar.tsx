@@ -1,7 +1,8 @@
 import { 
   Home, 
   Users, 
-  PlayCircle, 
+  PlayCircle,
+  FolderOpen,
   UserPlus, 
   FileText, 
   Settings,
@@ -27,6 +28,7 @@ const menuItems = [
   { title: "Dashboard", url: "/", icon: Home },
   { title: "Users", url: "/users", icon: Users },
   { title: "Training Modules", url: "/modules", icon: PlayCircle },
+  { title: "Content Library", url: "/content-library", icon: FolderOpen },
   { title: "Onboarding", url: "/onboarding", icon: UserPlus },
   { title: "Reports", url: "/reports", icon: FileText },
   { title: "Settings", url: "/settings", icon: Settings },
