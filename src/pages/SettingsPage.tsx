@@ -30,23 +30,24 @@ const initialDepartments: Department[] = [
   { id: "5", name: "Finance", description: "Finance and accounting" },
 ];
 
-const initialRoles: Role[] = [
-  { id: "1", name: "Administrator", description: "Full system access" },
-  { id: "2", name: "Manager", description: "Team management and reporting" },
-  { id: "3", name: "Employee", description: "Standard user access" },
-  { id: "4", name: "Contractor", description: "Limited external access" },
+const initialJobTitles: Role[] = [
+  { id: "1", name: "Software Engineer", description: "Develops and maintains software applications" },
+  { id: "2", name: "Sales Representative", description: "Manages client relationships and sales" },
+  { id: "3", name: "Marketing Manager", description: "Leads marketing campaigns and strategy" },
+  { id: "4", name: "HR Coordinator", description: "Supports human resources operations" },
+  { id: "5", name: "Financial Analyst", description: "Analyzes financial data and reports" },
 ];
 
 const SettingsPage = () => {
   const { toast } = useToast();
   const [departments, setDepartments] = useState<Department[]>(initialDepartments);
-  const [roles, setRoles] = useState<Role[]>(initialRoles);
+  const [jobTitles, setJobTitles] = useState<Role[]>(initialJobTitles);
 
   const [departmentModalOpen, setDepartmentModalOpen] = useState(false);
   const [editingDepartment, setEditingDepartment] = useState<Department | null>(null);
 
-  const [roleModalOpen, setRoleModalOpen] = useState(false);
-  const [editingRole, setEditingRole] = useState<Role | null>(null);
+  const [jobTitleModalOpen, setJobTitleModalOpen] = useState(false);
+  const [editingJobTitle, setEditingJobTitle] = useState<Role | null>(null);
 
   const handleAddDepartment = () => {
     setEditingDepartment(null);
@@ -81,37 +82,37 @@ const SettingsPage = () => {
     toast({ title: "Department deleted", description: `${dept?.name} has been removed.` });
   };
 
-  const handleAddRole = () => {
-    setEditingRole(null);
-    setRoleModalOpen(true);
+  const handleAddJobTitle = () => {
+    setEditingJobTitle(null);
+    setJobTitleModalOpen(true);
   };
 
-  const handleEditRole = (role: Role) => {
-    setEditingRole(role);
-    setRoleModalOpen(true);
+  const handleEditJobTitle = (jobTitle: Role) => {
+    setEditingJobTitle(jobTitle);
+    setJobTitleModalOpen(true);
   };
 
-  const handleSaveRole = (data: Omit<Role, "id"> & { id?: string }) => {
+  const handleSaveJobTitle = (data: Omit<Role, "id"> & { id?: string }) => {
     if (data.id) {
-      setRoles((prev) =>
+      setJobTitles((prev) =>
         prev.map((r) => (r.id === data.id ? { ...r, name: data.name, description: data.description } : r))
       );
-      toast({ title: "Role updated", description: `${data.name} has been updated.` });
+      toast({ title: "Job title updated", description: `${data.name} has been updated.` });
     } else {
-      const newRole: Role = {
+      const newJobTitle: Role = {
         id: Date.now().toString(),
         name: data.name,
         description: data.description,
       };
-      setRoles((prev) => [...prev, newRole]);
-      toast({ title: "Role created", description: `${data.name} has been added.` });
+      setJobTitles((prev) => [...prev, newJobTitle]);
+      toast({ title: "Job title created", description: `${data.name} has been added.` });
     }
   };
 
-  const handleDeleteRole = (id: string) => {
-    const role = roles.find((r) => r.id === id);
-    setRoles((prev) => prev.filter((r) => r.id !== id));
-    toast({ title: "Role deleted", description: `${role?.name} has been removed.` });
+  const handleDeleteJobTitle = (id: string) => {
+    const jobTitle = jobTitles.find((r) => r.id === id);
+    setJobTitles((prev) => prev.filter((r) => r.id !== id));
+    toast({ title: "Job title deleted", description: `${jobTitle?.name} has been removed.` });
   };
 
   return (
@@ -125,7 +126,7 @@ const SettingsPage = () => {
         <TabsList>
           <TabsTrigger value="general">General</TabsTrigger>
           <TabsTrigger value="departments">Departments</TabsTrigger>
-          <TabsTrigger value="roles">Roles</TabsTrigger>
+          <TabsTrigger value="job-titles">Job Titles</TabsTrigger>
           <TabsTrigger value="notifications">Notifications</TabsTrigger>
         </TabsList>
 
@@ -193,38 +194,38 @@ const SettingsPage = () => {
           </Card>
         </TabsContent>
 
-        <TabsContent value="roles">
+        <TabsContent value="job-titles">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <div>
-                <CardTitle>Roles</CardTitle>
-                <CardDescription>Manage user roles and permissions</CardDescription>
+                <CardTitle>Job Titles</CardTitle>
+                <CardDescription>Manage organization job titles</CardDescription>
               </div>
-              <Button size="sm" onClick={handleAddRole}>
+              <Button size="sm" onClick={handleAddJobTitle}>
                 <Plus className="h-4 w-4 mr-2" />
-                Add Role
+                Add Job Title
               </Button>
             </CardHeader>
             <CardContent>
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Name</TableHead>
+                    <TableHead>Title</TableHead>
                     <TableHead>Description</TableHead>
                     <TableHead className="w-[100px]">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {roles.map((role) => (
-                    <TableRow key={role.id}>
-                      <TableCell className="font-medium">{role.name}</TableCell>
-                      <TableCell className="text-muted-foreground">{role.description}</TableCell>
+                  {jobTitles.map((jobTitle) => (
+                    <TableRow key={jobTitle.id}>
+                      <TableCell className="font-medium">{jobTitle.name}</TableCell>
+                      <TableCell className="text-muted-foreground">{jobTitle.description}</TableCell>
                       <TableCell>
                         <div className="flex gap-2">
-                          <Button variant="ghost" size="icon" onClick={() => handleEditRole(role)}>
+                          <Button variant="ghost" size="icon" onClick={() => handleEditJobTitle(jobTitle)}>
                             <Pencil className="h-4 w-4" />
                           </Button>
-                          <Button variant="ghost" size="icon" onClick={() => handleDeleteRole(role.id)}>
+                          <Button variant="ghost" size="icon" onClick={() => handleDeleteJobTitle(jobTitle.id)}>
                             <Trash2 className="h-4 w-4" />
                           </Button>
                         </div>
@@ -279,10 +280,10 @@ const SettingsPage = () => {
       />
 
       <RoleModal
-        open={roleModalOpen}
-        onOpenChange={setRoleModalOpen}
-        role={editingRole}
-        onSave={handleSaveRole}
+        open={jobTitleModalOpen}
+        onOpenChange={setJobTitleModalOpen}
+        role={editingJobTitle}
+        onSave={handleSaveJobTitle}
       />
     </div>
   );
