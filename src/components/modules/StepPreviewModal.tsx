@@ -1,8 +1,9 @@
-import { Play, FileText, Eye, HelpCircle, Calendar, X } from "lucide-react";
+import { Play, FileText, Eye, HelpCircle, Calendar, X, CheckCircle2 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { ModuleStep } from "@/types/module";
 
 interface StepPreviewModalProps {
@@ -92,15 +93,27 @@ const StepPreviewModal = ({ open, onOpenChange, step, stepIndex }: StepPreviewMo
                       {qi + 1}. {q.question}
                     </p>
                     <div className="space-y-1.5">
-                      {q.choices.map((choice) => (
-                        <div
-                          key={choice.id}
-                          className="flex items-center gap-2 text-sm text-muted-foreground"
-                        >
-                          <div className="h-4 w-4 rounded-full border shrink-0" />
-                          <span>{choice.text}</span>
-                        </div>
-                      ))}
+                      {q.choices.map((choice) => {
+                        const isCorrect = choice.id === q.correctAnswer;
+                        return (
+                          <div
+                            key={choice.id}
+                            className={cn(
+                              "flex items-center gap-2 text-sm rounded-md px-2 py-1.5",
+                              isCorrect
+                                ? "bg-success/10 text-success font-medium"
+                                : "text-muted-foreground"
+                            )}
+                          >
+                            {isCorrect ? (
+                              <CheckCircle2 className="h-4 w-4 shrink-0" />
+                            ) : (
+                              <div className="h-4 w-4 rounded-full border shrink-0" />
+                            )}
+                            <span>{choice.text}</span>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 ))}
