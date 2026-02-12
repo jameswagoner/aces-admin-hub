@@ -9,7 +9,6 @@ import { mockContent } from "@/data/mockContent";
 const ContentLibraryPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState("all");
-  const [statusFilter, setStatusFilter] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
 
   const itemsPerPage = 8;
@@ -17,8 +16,6 @@ const ContentLibraryPage = () => {
   const filteredContent = mockContent.filter((item) => {
     if (searchQuery && !item.title.toLowerCase().includes(searchQuery.toLowerCase())) return false;
     if (typeFilter !== "all" && item.type !== typeFilter) return false;
-    if (statusFilter === "published" && !item.isPublished) return false;
-    if (statusFilter === "draft" && item.isPublished) return false;
     return true;
   });
 
@@ -58,16 +55,6 @@ const ContentLibraryPage = () => {
             { value: "pdf", label: "PDFs" },
           ]}
           placeholder="Type"
-          className="w-36"
-        />
-        <FilterSelect
-          value={statusFilter}
-          onChange={(v) => { setStatusFilter(v); setCurrentPage(1); }}
-          options={[
-            { value: "published", label: "Published" },
-            { value: "draft", label: "Draft" },
-          ]}
-          placeholder="Status"
           className="w-36"
         />
       </div>
