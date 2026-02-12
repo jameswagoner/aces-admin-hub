@@ -22,29 +22,55 @@ const mockAssignedUsers = [
   { id: "usr_006", name: "Lisa Anderson", department: "Finance", status: "in_progress", progress: 25 },
 ];
 
-const StepCard = ({ step, index }: { step: ModuleStep; index: number }) => (
-  <div className={cn(
-    "flex items-center gap-3 p-3 rounded-lg border",
-    step.isAvailable ? "bg-card" : "bg-muted/50 opacity-60"
-  )}>
-    <div className="flex items-center justify-center h-8 w-8 rounded-full bg-primary/10 text-primary text-sm font-medium">
-      {index + 1}
-    </div>
-    <div className="flex-1 min-w-0">
-      <p className="font-medium text-sm truncate">{step.content.title}</p>
-      <p className="text-xs text-muted-foreground truncate">{step.content.description}</p>
-    </div>
-    <div className="flex items-center gap-2">
-      {!step.isAvailable && (
-        <Badge variant="secondary" className="text-xs">Unavailable</Badge>
+const StepCard = ({ step, index, isLast }: { step: ModuleStep; index: number; isLast: boolean }) => (
+  <div className="flex gap-4">
+    {/* Timeline connector */}
+    <div className="flex flex-col items-center">
+      <div className={cn(
+        "flex items-center justify-center h-10 w-10 rounded-full border-2 text-sm font-semibold shrink-0",
+        step.isAvailable
+          ? "bg-primary/10 border-primary text-primary"
+          : "bg-muted border-muted-foreground/30 text-muted-foreground"
+      )}>
+        {index + 1}
+      </div>
+      {!isLast && (
+        <div className={cn(
+          "w-0.5 flex-1 min-h-4 my-1",
+          step.isAvailable ? "bg-primary/20" : "bg-muted-foreground/20"
+        )} />
       )}
-      <Badge variant="outline" className="gap-1 text-xs">
-        {step.type === "video" ? (
-          <><Play className="h-3 w-3" /> Video</>
-        ) : (
-          <><FileText className="h-3 w-3" /> PDF</>
-        )}
-      </Badge>
+    </div>
+
+    {/* Step content */}
+    <div className={cn(
+      "flex-1 rounded-lg border p-4 mb-3",
+      step.isAvailable ? "bg-card" : "bg-muted/50 opacity-60"
+    )}>
+      <div className="flex items-start justify-between gap-3 mb-2">
+        <h5 className="font-medium text-sm">{step.content.title}</h5>
+        <div className="flex items-center gap-2 shrink-0">
+          {!step.isAvailable && (
+            <Badge variant="secondary" className="text-xs">Unavailable</Badge>
+          )}
+          <Badge variant="outline" className="gap-1 text-xs">
+            {step.type === "video" ? (
+              <><Play className="h-3 w-3" /> Video</>
+            ) : (
+              <><FileText className="h-3 w-3" /> PDF</>
+            )}
+          </Badge>
+        </div>
+      </div>
+      <p className="text-xs text-muted-foreground leading-relaxed">
+        {step.content.description || "No description provided."}
+      </p>
+      {step.type === "video" && "duration" in step.content && (step.content as { duration?: string }).duration && (
+        <div className="flex items-center gap-1 mt-2 text-xs text-muted-foreground">
+          <Clock className="h-3 w-3" />
+          <span>{(step.content as { duration?: string }).duration}</span>
+        </div>
+      )}
     </div>
   </div>
 );
@@ -154,7 +180,7 @@ const ModuleDetailsPage = () => {
                   <p className="text-sm text-muted-foreground">No steps configured.</p>
                 ) : (
                   module.steps.map((step, i) => (
-                    <StepCard key={`${step.order}-${step.content.id}`} step={step} index={i} />
+                    <StepCard key={`${step.order}-${step.content.id}`} step={step} index={i} isLast={i === module.steps.length - 1} />
                   ))
                 )}
               </div>
