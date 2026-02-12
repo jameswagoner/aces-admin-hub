@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Search, MoreHorizontal, Edit, Archive, Users, Play, FileText, ChevronLeft, ChevronRight } from "lucide-react";
+import { Search, MoreHorizontal, Edit, Archive, Users, Play, FileText, ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -9,7 +9,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { FilterSelect } from "@/components/shared";
 import { AssignUsersModal } from "@/components/modules";
 import { toast } from "@/hooks/use-toast";
-import { mockModules } from "@/data/mockModules";
+import { useModules } from "@/context/ModulesContext";
 import { Module } from "@/types/module";
 
 const categories = [
@@ -40,7 +40,7 @@ const getModuleThumbnail = (module: Module): string => {
 
 const ModulesPage = () => {
   const navigate = useNavigate();
-  const [modules] = useState<Module[]>(mockModules);
+  const { modules } = useModules();
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [enabledFilter, setEnabledFilter] = useState("all");
@@ -80,9 +80,14 @@ const ModulesPage = () => {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">Training Modules</h1>
-        <p className="text-muted-foreground">Manage training content and assignments</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold">Training Modules</h1>
+          <p className="text-muted-foreground">Manage training content and assignments</p>
+        </div>
+        <Button onClick={() => navigate("/modules/new")}>
+          <Plus className="h-4 w-4 mr-2" /> Create Module
+        </Button>
       </div>
 
       <div className="flex items-center gap-4">

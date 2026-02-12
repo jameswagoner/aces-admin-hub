@@ -14,6 +14,7 @@ export const mockModules: Module[] = [
     id: 1,
     title: "Fire Safety Basics",
     description: "Learn the fundamentals of fire safety in the workplace, including fire prevention, emergency procedures, and proper use of fire extinguishers.",
+    isPreset: true,
     isPublished: true,
     isGlobal: true,
     steps: [
@@ -27,6 +28,7 @@ export const mockModules: Module[] = [
     id: 2,
     title: "OSHA Hazard Communication",
     description: "Comprehensive training on OSHA's Hazard Communication Standard (HazCom), covering chemical labeling, safety data sheets, and employee training requirements.",
+    isPreset: true,
     isPublished: true,
     isGlobal: false,
     steps: [
@@ -39,6 +41,7 @@ export const mockModules: Module[] = [
     id: 3,
     title: "PPE Requirements",
     description: "Understanding personal protective equipment requirements, proper selection, use, and maintenance of PPE in various work environments.",
+    isPreset: true,
     isPublished: true,
     isGlobal: true,
     steps: [
@@ -53,6 +56,7 @@ export const mockModules: Module[] = [
     id: 4,
     title: "Electrical Safety",
     description: "Essential electrical safety practices for non-electrical workers, including lockout/tagout procedures and recognizing electrical hazards.",
+    isPreset: true,
     isPublished: false,
     isGlobal: false,
     steps: [
@@ -66,6 +70,7 @@ export const mockModules: Module[] = [
     id: 5,
     title: "Ladder Safety 2026",
     description: "Updated ladder safety guidelines for 2026, covering proper ladder selection, inspection, setup, and safe climbing techniques.",
+    isPreset: true,
     isPublished: true,
     isGlobal: false,
     steps: [
@@ -78,6 +83,7 @@ export const mockModules: Module[] = [
     id: 6,
     title: "Chemical Handling",
     description: "Safe handling, storage, and disposal of hazardous chemicals in the workplace, including spill response procedures.",
+    isPreset: true,
     isPublished: false,
     isGlobal: false,
     steps: [

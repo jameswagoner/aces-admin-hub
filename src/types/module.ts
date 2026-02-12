@@ -22,6 +22,7 @@ export interface Module {
   description: string | null;
   isPublished: boolean;
   isGlobal: boolean;
+  isPreset: boolean;
   steps: ModuleStep[];
   createdAt: string | null;
   updatedAt: string | null;

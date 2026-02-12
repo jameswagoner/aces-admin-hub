@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Play, FileText, Users, Calendar, Award, Plus, Clock, Eye } from "lucide-react";
+import { ArrowLeft, Play, FileText, Users, Calendar, Award, Plus, Clock, Eye, Edit } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -9,8 +9,8 @@ import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { AssignUsersModal } from "@/components/modules";
 import StepPreviewModal from "@/components/modules/StepPreviewModal";
+import { useModules } from "@/context/ModulesContext";
 
-import { mockModules } from "@/data/mockModules";
 import { ModuleStep } from "@/types/module";
 
 // Mock assigned users for this module
@@ -95,10 +95,11 @@ const getStatusBadge = (status: string) => {
 const ModuleDetailsPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { modules } = useModules();
   const [assignModalOpen, setAssignModalOpen] = useState(false);
   const [previewStep, setPreviewStep] = useState<{ step: ModuleStep; index: number } | null>(null);
 
-  const module = mockModules.find((m) => String(m.id) === id);
+  const module = modules.find((m) => String(m.id) === id);
 
   if (!module) {
     return (
@@ -129,6 +130,12 @@ const ModuleDetailsPage = () => {
           <h1 className="text-2xl font-bold">Module Details</h1>
           <p className="text-muted-foreground">View and manage training module</p>
         </div>
+        {!module.isPreset && (
+          <Button variant="outline" onClick={() => navigate(`/modules/${module.id}/edit`)}>
+            <Edit className="h-4 w-4 mr-2" />
+            Edit Module
+          </Button>
+        )}
         <Button onClick={() => setAssignModalOpen(true)}>
           <Plus className="h-4 w-4 mr-2" />
           Assign Users
