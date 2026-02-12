@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Play, FileText, Users, Clock, Calendar, Award, Plus, ToggleLeft, ToggleRight } from "lucide-react";
+import { ArrowLeft, Play, FileText, Users, Calendar, Award, Plus, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -10,94 +10,8 @@ import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 import { AssignUsersModal } from "@/components/modules";
 import { toast } from "@/hooks/use-toast";
-
-// Mock module data - will be replaced with API
-const mockModules = [
-  { 
-    id: "mod_001", 
-    title: "Fire Safety Basics", 
-    category: "Fire Safety", 
-    duration: "45 min", 
-    type: "video" as const,
-    enabled: true,
-    description: "Learn the fundamentals of fire safety in the workplace, including fire prevention, emergency procedures, and proper use of fire extinguishers.",
-    thumbnail: "🔥", 
-    assignedUsers: 234,
-    completedUsers: 198,
-    createdAt: "2024-06-15",
-    updatedAt: "2025-01-10"
-  },
-  { 
-    id: "mod_002", 
-    title: "OSHA Hazard Communication", 
-    category: "OSHA", 
-    duration: "60 min", 
-    type: "pdf" as const,
-    enabled: true,
-    description: "Comprehensive training on OSHA's Hazard Communication Standard (HazCom), covering chemical labeling, safety data sheets, and employee training requirements.",
-    thumbnail: "⚠️", 
-    assignedUsers: 189,
-    completedUsers: 145,
-    createdAt: "2024-05-20",
-    updatedAt: "2025-01-05"
-  },
-  { 
-    id: "mod_003", 
-    title: "PPE Requirements", 
-    category: "Safety Equipment", 
-    duration: "30 min", 
-    type: "video" as const,
-    enabled: true,
-    description: "Understanding personal protective equipment requirements, proper selection, use, and maintenance of PPE in various work environments.",
-    thumbnail: "🦺", 
-    assignedUsers: 312,
-    completedUsers: 280,
-    createdAt: "2024-04-10",
-    updatedAt: "2024-12-20"
-  },
-  { 
-    id: "mod_004", 
-    title: "Electrical Safety", 
-    category: "Electrical", 
-    duration: "50 min", 
-    type: "video" as const,
-    enabled: false,
-    description: "Essential electrical safety practices for non-electrical workers, including lockout/tagout procedures and recognizing electrical hazards.",
-    thumbnail: "⚡", 
-    assignedUsers: 0,
-    completedUsers: 0,
-    createdAt: "2025-01-08",
-    updatedAt: "2025-01-08"
-  },
-  { 
-    id: "mod_005", 
-    title: "Ladder Safety 2026", 
-    category: "Fall Protection", 
-    duration: "35 min", 
-    type: "pdf" as const,
-    enabled: true,
-    description: "Updated ladder safety guidelines for 2026, covering proper ladder selection, inspection, setup, and safe climbing techniques.",
-    thumbnail: "🪜", 
-    assignedUsers: 156,
-    completedUsers: 120,
-    createdAt: "2025-01-02",
-    updatedAt: "2025-01-12"
-  },
-  { 
-    id: "mod_006", 
-    title: "Chemical Handling", 
-    category: "Hazmat", 
-    duration: "55 min", 
-    type: "video" as const,
-    enabled: false,
-    description: "Safe handling, storage, and disposal of hazardous chemicals in the workplace, including spill response procedures.",
-    thumbnail: "🧪", 
-    assignedUsers: 98,
-    completedUsers: 85,
-    createdAt: "2024-03-15",
-    updatedAt: "2024-11-30"
-  },
-];
+import { mockModules } from "@/data/mockModules";
+import { ModuleStep } from "@/types/module";
 
 // Mock assigned users for this module
 const mockAssignedUsers = [
@@ -109,13 +23,58 @@ const mockAssignedUsers = [
   { id: "usr_006", name: "Lisa Anderson", department: "Finance", status: "in_progress", progress: 25 },
 ];
 
+const StepCard = ({ step, index }: { step: ModuleStep; index: number }) => (
+  <div className={cn(
+    "flex items-center gap-3 p-3 rounded-lg border",
+    step.isAvailable ? "bg-card" : "bg-muted/50 opacity-60"
+  )}>
+    <div className="flex items-center justify-center h-8 w-8 rounded-full bg-primary/10 text-primary text-sm font-medium">
+      {index + 1}
+    </div>
+    <div className="flex-1 min-w-0">
+      <p className="font-medium text-sm truncate">{step.content.title}</p>
+      <p className="text-xs text-muted-foreground truncate">{step.content.description}</p>
+    </div>
+    <div className="flex items-center gap-2">
+      {!step.isAvailable && (
+        <Badge variant="secondary" className="text-xs">Unavailable</Badge>
+      )}
+      <Badge variant="outline" className="gap-1 text-xs">
+        {step.type === "video" ? (
+          <><Play className="h-3 w-3" /> Video</>
+        ) : (
+          <><FileText className="h-3 w-3" /> PDF</>
+        )}
+      </Badge>
+    </div>
+  </div>
+);
+
+const getStatusBadge = (status: string) => {
+  const variants: Record<string, string> = {
+    completed: "bg-success/10 text-success border-success/20",
+    in_progress: "bg-primary/10 text-primary border-primary/20",
+    not_started: "bg-muted text-muted-foreground border-muted",
+  };
+  const labels: Record<string, string> = {
+    completed: "Completed",
+    in_progress: "In Progress",
+    not_started: "Not Started",
+  };
+  return (
+    <Badge variant="outline" className={cn(variants[status])}>
+      {labels[status]}
+    </Badge>
+  );
+};
+
 const ModuleDetailsPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [assignModalOpen, setAssignModalOpen] = useState(false);
-  
-  const module = mockModules.find((m) => m.id === id);
-  const [isEnabled, setIsEnabled] = useState(module?.enabled ?? false);
+
+  const module = mockModules.find((m) => String(m.id) === id);
+  const [isEnabled, setIsEnabled] = useState(module?.isPublished ?? false);
 
   if (!module) {
     return (
@@ -135,33 +94,15 @@ const ModuleDetailsPage = () => {
     setIsEnabled(newState);
     toast({
       title: newState ? "Module enabled" : "Module disabled",
-      description: newState 
+      description: newState
         ? `${module.title} can now be assigned to users.`
         : `${module.title} is now disabled and cannot be assigned.`,
     });
   };
 
-  const getStatusBadge = (status: string) => {
-    const variants: Record<string, string> = {
-      completed: "bg-success/10 text-success border-success/20",
-      in_progress: "bg-primary/10 text-primary border-primary/20",
-      not_started: "bg-muted text-muted-foreground border-muted",
-    };
-    const labels: Record<string, string> = {
-      completed: "Completed",
-      in_progress: "In Progress",
-      not_started: "Not Started",
-    };
-    return (
-      <Badge variant="outline" className={cn(variants[status])}>
-        {labels[status]}
-      </Badge>
-    );
-  };
-
-  const completionRate = module.assignedUsers > 0 
-    ? Math.round((module.completedUsers / module.assignedUsers) * 100) 
-    : 0;
+  const assignedCount = mockAssignedUsers.length;
+  const completedCount = mockAssignedUsers.filter((u) => u.status === "completed").length;
+  const completionRate = assignedCount > 0 ? Math.round((completedCount / assignedCount) * 100) : 0;
 
   return (
     <div className="space-y-6">
@@ -189,25 +130,14 @@ const ModuleDetailsPage = () => {
       </div>
 
       <div className="grid gap-6 md:grid-cols-3">
-        {/* Module Info Card */}
+        {/* Module Info + Steps */}
         <Card className="md:col-span-1">
           <CardContent className="pt-6">
-            <div className="flex flex-col items-center text-center">
-              <div className="h-24 w-24 rounded-xl bg-muted flex items-center justify-center text-5xl mb-4">
-                {module.thumbnail}
-              </div>
+            <div className="text-center">
               <h2 className="text-xl font-semibold">{module.title}</h2>
-              <p className="text-muted-foreground">{module.category}</p>
-              <div className="flex items-center gap-2 mt-3">
+              <div className="flex items-center justify-center gap-2 mt-3">
                 <Badge variant={isEnabled ? "default" : "secondary"}>
-                  {isEnabled ? "Enabled" : "Disabled"}
-                </Badge>
-                <Badge variant="outline" className="gap-1">
-                  {module.type === "video" ? (
-                    <><Play className="h-3 w-3" /> Video</>
-                  ) : (
-                    <><FileText className="h-3 w-3" /> PDF</>
-                  )}
+                  {isEnabled ? "Published" : "Draft"}
                 </Badge>
               </div>
             </div>
@@ -216,20 +146,20 @@ const ModuleDetailsPage = () => {
 
             <div className="space-y-4">
               <div className="flex items-center gap-3 text-sm">
-                <Clock className="h-4 w-4 text-muted-foreground" />
-                <span>Duration: {module.duration}</span>
-              </div>
-              <div className="flex items-center gap-3 text-sm">
                 <Users className="h-4 w-4 text-muted-foreground" />
-                <span>{module.assignedUsers} users assigned</span>
+                <span>{assignedCount} users assigned</span>
               </div>
               <div className="flex items-center gap-3 text-sm">
                 <Award className="h-4 w-4 text-muted-foreground" />
-                <span>{module.completedUsers} completions</span>
+                <span>{completedCount} completions</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm">
+                <Clock className="h-4 w-4 text-muted-foreground" />
+                <span>{module.steps.length} step{module.steps.length !== 1 ? "s" : ""}</span>
               </div>
               <div className="flex items-center gap-3 text-sm">
                 <Calendar className="h-4 w-4 text-muted-foreground" />
-                <span>Updated {new Date(module.updatedAt).toLocaleDateString()}</span>
+                <span>Updated {module.updatedAt ? new Date(module.updatedAt).toLocaleDateString() : "N/A"}</span>
               </div>
             </div>
 
@@ -237,7 +167,22 @@ const ModuleDetailsPage = () => {
 
             <div>
               <h4 className="text-sm font-medium mb-2">Description</h4>
-              <p className="text-sm text-muted-foreground">{module.description}</p>
+              <p className="text-sm text-muted-foreground">{module.description || "No description."}</p>
+            </div>
+
+            <Separator className="my-6" />
+
+            <div>
+              <h4 className="text-sm font-medium mb-3">Steps</h4>
+              <div className="space-y-2">
+                {module.steps.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">No steps configured.</p>
+                ) : (
+                  module.steps.map((step, i) => (
+                    <StepCard key={`${step.order}-${step.content.id}`} step={step} index={i} />
+                  ))
+                )}
+              </div>
             </div>
           </CardContent>
         </Card>
@@ -260,7 +205,7 @@ const ModuleDetailsPage = () => {
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-medium">Overall Progress</span>
                 <span className="text-sm text-muted-foreground">
-                  {module.completedUsers} of {module.assignedUsers} completed
+                  {completedCount} of {assignedCount} completed
                 </span>
               </div>
               <Progress value={completionRate} className="h-3" />
@@ -304,7 +249,7 @@ const ModuleDetailsPage = () => {
       <AssignUsersModal
         open={assignModalOpen}
         onOpenChange={setAssignModalOpen}
-        moduleId={module.id}
+        moduleId={String(module.id)}
         moduleTitle={module.title}
       />
     </div>
