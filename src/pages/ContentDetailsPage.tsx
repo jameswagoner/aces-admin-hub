@@ -1,13 +1,23 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Play, FileText, HelpCircle, CheckCircle2, XCircle, UserPlus, Users } from "lucide-react";
+import { ArrowLeft, Play, FileText, HelpCircle, CheckCircle2, XCircle, UserPlus, Users, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Progress } from "@/components/ui/progress";
+import { cn } from "@/lib/utils";
 import { mockContent } from "@/data/mockContent";
 import { Question } from "@/types/content";
 import { AssignUsersToContentModal } from "@/components/content/AssignUsersToContentModal";
+
+// Mock assigned users for content
+const mockAssignedUsers = [
+  { id: "usr_001", name: "John Smith", department: "Operations", status: "completed", completedDate: "2025-01-10", score: 95 },
+  { id: "usr_002", name: "Sarah Johnson", department: "Engineering", status: "completed", completedDate: "2025-01-08", score: 88 },
+  { id: "usr_003", name: "Mike Wilson", department: "Sales", status: "in_progress", progress: 60 },
+  { id: "usr_004", name: "Emily Davis", department: "Marketing", status: "completed", completedDate: "2025-01-05", score: 100 },
+  { id: "usr_005", name: "James Brown", department: "HR", status: "not_started" },
+];
 
 function QuestionCard({ question, index }: { question: Question; index: number }) {
   return (
@@ -36,6 +46,24 @@ function QuestionCard({ question, index }: { question: Question; index: number }
   );
 }
 
+const getStatusBadge = (status: string) => {
+  const variants: Record<string, string> = {
+    completed: "bg-success/10 text-success border-success/20",
+    in_progress: "bg-primary/10 text-primary border-primary/20",
+    not_started: "bg-muted text-muted-foreground border-muted",
+  };
+  const labels: Record<string, string> = {
+    completed: "Completed",
+    in_progress: "In Progress",
+    not_started: "Not Started",
+  };
+  return (
+    <Badge variant="outline" className={cn(variants[status])}>
+      {labels[status]}
+    </Badge>
+  );
+};
+
 const ContentDetailsPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -56,6 +84,9 @@ const ContentDetailsPage = () => {
   }
 
   const questionCount = item.questions?.length ?? 0;
+  const assignedCount = mockAssignedUsers.length;
+  const completedCount = mockAssignedUsers.filter((u) => u.status === "completed").length;
+  const completionRate = assignedCount > 0 ? Math.round((completedCount / assignedCount) * 100) : 0;
 
   return (
     <div className="space-y-6">
@@ -107,6 +138,64 @@ const ContentDetailsPage = () => {
           </CardContent>
         </Card>
       )}
+
+      {/* Assigned Users */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center justify-between">
+            <span className="flex items-center gap-2">
+              <Users className="h-5 w-5" />
+              Assigned Users
+            </span>
+            <span className="text-sm font-normal text-muted-foreground">
+              {completionRate}% completion rate
+            </span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="mb-6">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm font-medium">Overall Progress</span>
+              <span className="text-sm text-muted-foreground">
+                {completedCount} of {assignedCount} completed
+              </span>
+            </div>
+            <Progress value={completionRate} className="h-3" />
+          </div>
+
+          <div className="space-y-3">
+            {mockAssignedUsers.map((user) => (
+              <div
+                key={user.id}
+                className="flex items-center justify-between p-3 rounded-lg border bg-card hover:bg-muted/50 transition-colors cursor-pointer"
+                onClick={() => navigate(`/users/${user.id}`)}
+              >
+                <div className="flex-1">
+                  <p className="font-medium">{user.name}</p>
+                  <p className="text-xs text-muted-foreground">{user.department}</p>
+                  {user.status === "completed" && (
+                    <p className="text-xs text-muted-foreground">
+                      Completed {user.completedDate} • Score: {user.score}%
+                    </p>
+                  )}
+                  {user.status === "in_progress" && (
+                    <div className="flex items-center gap-2 mt-1">
+                      <Progress value={user.progress} className="h-1.5 w-24" />
+                      <span className="text-xs text-muted-foreground">{user.progress}%</span>
+                    </div>
+                  )}
+                </div>
+                <div className="flex items-center gap-3">
+                  {user.status === "completed" && (
+                    <Award className="h-4 w-4 text-success" />
+                  )}
+                  {getStatusBadge(user.status)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Questions */}
       {questionCount > 0 ? (
