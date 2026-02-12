@@ -19,7 +19,7 @@ function QuestionCard({ question, index }: { question: Question; index: number }
             key={choice.id}
             className={`flex items-center gap-2 rounded-md border px-3 py-2 text-sm ${
               choice.id === question.correctAnswer
-                ? "border-success/50 bg-success/10 text-success-foreground"
+                ? "border-success/50 bg-success/10 text-foreground"
                 : "border-border"
             }`}
           >
