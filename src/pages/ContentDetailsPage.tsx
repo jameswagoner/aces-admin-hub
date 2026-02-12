@@ -24,7 +24,7 @@ function QuestionCard({ question, index }: { question: Question; index: number }
   return (
     <div className="border rounded-lg p-4 space-y-3">
       <p className="font-medium text-sm">Q{index + 1}: {question.question}</p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 gap-2">
         {question.choices.map((choice) => (
           <div
             key={choice.id}
@@ -115,9 +115,9 @@ const ContentDetailsPage = () => {
         contentId={item.id}
       />
 
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2">
         {/* Left: Preview + Description + Questions */}
-        <div className="md:col-span-1 space-y-6">
+        <div className="space-y-6">
           {/* Media Preview */}
           <Card>
             <CardContent className="pt-6">
@@ -188,7 +188,7 @@ const ContentDetailsPage = () => {
         </div>
 
         {/* Right: Assigned Users */}
-        <Card className="md:col-span-2">
+        <Card>
           <CardHeader>
             <CardTitle className="flex items-center justify-between">
               <span className="flex items-center gap-2">
