@@ -51,8 +51,11 @@ export function ContentCard({ item }: ContentCardProps) {
       className="overflow-hidden group cursor-pointer"
       onClick={() => navigate(`/content-library/${item.id}`)}
     >
-      <div className="h-28 bg-muted flex items-center justify-center text-4xl relative">
-        {item.type === "video" ? (
+      {/* Thumbnail */}
+      <div className="h-36 bg-muted flex items-center justify-center relative overflow-hidden">
+        {item.hasThumbnail && item.thumbnailUrl ? (
+          <img src={item.thumbnailUrl} alt={item.title} className="h-full w-full object-cover" />
+        ) : item.type === "video" ? (
           <Play className="h-10 w-10 text-muted-foreground" />
         ) : (
           <FileText className="h-10 w-10 text-muted-foreground" />
@@ -65,28 +68,20 @@ export function ContentCard({ item }: ContentCardProps) {
             <Download className="h-4 w-4" />
           </Button>
         </div>
+        {/* Type badge overlay */}
+        <div className="absolute top-2 left-2">
+          <Badge variant="outline" className="gap-1 text-xs bg-background/80 backdrop-blur-sm">
+            {item.type === "video" ? <><Play className="h-3 w-3" /> Video</> : <><FileText className="h-3 w-3" /> PDF</>}
+          </Badge>
+        </div>
       </div>
-      <CardContent className="p-3">
+      <CardContent className="p-3 space-y-2">
+        {/* Title */}
         <div className="flex items-start justify-between gap-2">
-          <div className="flex-1 min-w-0">
-            <h3 className="font-medium text-sm truncate" title={item.title}>{item.title}</h3>
-            <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
-              <Badge variant="outline" className="gap-1 text-xs">
-                {item.type === "video" ? (
-                  <><Play className="h-3 w-3" /> Video</>
-                ) : (
-                  <><FileText className="h-3 w-3" /> PDF</>
-                )}
-              </Badge>
-              {item.type === "video" && getTranscodingBadge(item.transcodingStatus)}
-              {!item.isPublished && (
-                <Badge variant="secondary" className="text-xs">Draft</Badge>
-              )}
-            </div>
-          </div>
+          <h3 className="font-medium text-sm line-clamp-1" title={item.title}>{item.title}</h3>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-7 w-7" onClick={(e) => e.stopPropagation()}>
+              <Button variant="ghost" size="icon" className="h-7 w-7 shrink-0" onClick={(e) => e.stopPropagation()}>
                 <MoreHorizontal className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
@@ -103,17 +98,22 @@ export function ContentCard({ item }: ContentCardProps) {
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        <div className="mt-2 text-xs text-muted-foreground space-y-0.5">
-          <div className="flex items-center gap-3">
-            {item.isGlobal && (
-              <span className="flex items-center gap-1"><Globe className="h-3 w-3" />Global</span>
-            )}
-            {questionCount > 0 && (
-              <span className="flex items-center gap-1"><HelpCircle className="h-3 w-3" />{questionCount} question{questionCount !== 1 ? "s" : ""}</span>
-            )}
-          </div>
-          {item.type === "video" && item.availableQualities.length > 0 && (
-            <p>Qualities: {item.availableQualities.join(", ")}</p>
+
+        {/* Description */}
+        {item.description && (
+          <p className="text-xs text-muted-foreground line-clamp-2">{item.description}</p>
+        )}
+
+        {/* Footer info */}
+        <div className="flex items-center gap-2 flex-wrap">
+          {!item.isPublished && <Badge variant="secondary" className="text-xs">Draft</Badge>}
+          {questionCount > 0 && (
+            <span className="flex items-center gap-1 text-xs text-muted-foreground">
+              <HelpCircle className="h-3 w-3" />{questionCount} question{questionCount !== 1 ? "s" : ""}
+            </span>
+          )}
+          {questionCount === 0 && (
+            <span className="text-xs text-muted-foreground italic">No questions</span>
           )}
         </div>
       </CardContent>
