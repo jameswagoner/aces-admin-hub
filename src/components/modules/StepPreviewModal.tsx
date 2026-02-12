@@ -27,13 +27,6 @@ const StepPreviewModal = ({ open, onOpenChange, step, stepIndex }: StepPreviewMo
               {stepIndex + 1}
             </div>
             <span className="truncate">{step.content.title}</span>
-            <Badge variant="outline" className="gap-1 text-xs shrink-0 ml-auto">
-              {step.type === "video" ? (
-                <><Play className="h-3 w-3" /> Video</>
-              ) : (
-                <><FileText className="h-3 w-3" /> PDF</>
-              )}
-            </Badge>
           </DialogTitle>
         </DialogHeader>
 
