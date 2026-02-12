@@ -6,10 +6,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
-import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 import { AssignUsersModal } from "@/components/modules";
-import { toast } from "@/hooks/use-toast";
+
 import { mockModules } from "@/data/mockModules";
 import { ModuleStep } from "@/types/module";
 
@@ -74,7 +73,6 @@ const ModuleDetailsPage = () => {
   const [assignModalOpen, setAssignModalOpen] = useState(false);
 
   const module = mockModules.find((m) => String(m.id) === id);
-  const [isEnabled, setIsEnabled] = useState(module?.isPublished ?? false);
 
   if (!module) {
     return (
@@ -89,16 +87,6 @@ const ModuleDetailsPage = () => {
     );
   }
 
-  const handleToggleEnabled = () => {
-    const newState = !isEnabled;
-    setIsEnabled(newState);
-    toast({
-      title: newState ? "Module enabled" : "Module disabled",
-      description: newState
-        ? `${module.title} can now be assigned to users.`
-        : `${module.title} is now disabled and cannot be assigned.`,
-    });
-  };
 
   const assignedCount = mockAssignedUsers.length;
   const completedCount = mockAssignedUsers.filter((u) => u.status === "completed").length;
@@ -115,18 +103,10 @@ const ModuleDetailsPage = () => {
           <h1 className="text-2xl font-bold">Module Details</h1>
           <p className="text-muted-foreground">View and manage training module</p>
         </div>
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-muted-foreground">
-              {isEnabled ? "Enabled" : "Disabled"}
-            </span>
-            <Switch checked={isEnabled} onCheckedChange={handleToggleEnabled} />
-          </div>
-          <Button onClick={() => setAssignModalOpen(true)} disabled={!isEnabled}>
-            <Plus className="h-4 w-4 mr-2" />
-            Assign Users
-          </Button>
-        </div>
+        <Button onClick={() => setAssignModalOpen(true)}>
+          <Plus className="h-4 w-4 mr-2" />
+          Assign Users
+        </Button>
       </div>
 
       <div className="grid gap-6 md:grid-cols-3">
@@ -135,11 +115,6 @@ const ModuleDetailsPage = () => {
           <CardContent className="pt-6">
             <div className="text-center">
               <h2 className="text-xl font-semibold">{module.title}</h2>
-              <div className="flex items-center justify-center gap-2 mt-3">
-                <Badge variant={isEnabled ? "default" : "secondary"}>
-                  {isEnabled ? "Published" : "Draft"}
-                </Badge>
-              </div>
             </div>
 
             <Separator className="my-6" />
