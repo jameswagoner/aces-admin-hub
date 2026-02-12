@@ -22,7 +22,7 @@ const StepPreviewModal = ({ open, onOpenChange, step, stepIndex }: StepPreviewMo
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-3">
+          <DialogTitle className="flex items-center gap-3 pr-8">
             <div className="flex items-center justify-center h-8 w-8 rounded-full bg-primary/10 text-primary text-sm font-semibold shrink-0">
               {stepIndex + 1}
             </div>
