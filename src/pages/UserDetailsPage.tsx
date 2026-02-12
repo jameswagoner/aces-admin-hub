@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Mail, Phone, Building, Calendar, BookOpen, Award, Edit, Plus } from "lucide-react";
+import { ArrowLeft, Mail, Phone, Building, Calendar, BookOpen, Award, Edit, Plus, Play, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -28,6 +28,13 @@ const assignedModules = [
   { id: "mod_003", title: "PPE Requirements", status: "in_progress", progress: 60 },
   { id: "mod_004", title: "Electrical Safety", status: "not_started" },
   { id: "mod_005", title: "Ladder Safety 2026", status: "not_started" },
+];
+
+const assignedContent = [
+  { id: 1, title: "Fire Safety Training Video", type: "video" as const, status: "completed", completedDate: "2024-12-05" },
+  { id: 2, title: "OSHA Guidelines 2024", type: "pdf" as const, status: "completed", completedDate: "2024-12-12" },
+  { id: 3, title: "PPE Usage Demonstration", type: "video" as const, status: "in_progress" },
+  { id: 6, title: "Chemical Handling Procedures", type: "pdf" as const, status: "not_started" },
 ];
 
 const UserDetailsPage = () => {
@@ -214,6 +221,44 @@ const UserDetailsPage = () => {
                     )}
                     {getModuleStatusBadge(module.status)}
                   </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Assigned Content */}
+        <Card className="md:col-span-2">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <FileText className="h-5 w-5" />
+              Assigned Content
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {assignedContent.map((content) => (
+                <div
+                  key={content.id}
+                  className="flex items-center justify-between p-3 rounded-lg border bg-card hover:bg-muted/50 transition-colors cursor-pointer"
+                  onClick={() => navigate(`/content-library/${content.id}`)}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="h-8 w-8 rounded bg-muted flex items-center justify-center">
+                      {content.type === "video" ? (
+                        <Play className="h-4 w-4 text-muted-foreground" />
+                      ) : (
+                        <FileText className="h-4 w-4 text-muted-foreground" />
+                      )}
+                    </div>
+                    <div>
+                      <p className="font-medium text-sm">{content.title}</p>
+                      {content.status === "completed" && content.completedDate && (
+                        <p className="text-xs text-muted-foreground">Completed {content.completedDate}</p>
+                      )}
+                    </div>
+                  </div>
+                  {getModuleStatusBadge(content.status)}
                 </div>
               ))}
             </div>
