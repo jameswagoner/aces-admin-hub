@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Play, FileText, Users, Calendar, Award, Plus, Clock } from "lucide-react";
+import { ArrowLeft, Play, FileText, Users, Calendar, Award, Plus, Clock, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -8,6 +8,7 @@ import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { AssignUsersModal } from "@/components/modules";
+import StepPreviewModal from "@/components/modules/StepPreviewModal";
 
 import { mockModules } from "@/data/mockModules";
 import { ModuleStep } from "@/types/module";
@@ -22,7 +23,7 @@ const mockAssignedUsers = [
   { id: "usr_006", name: "Lisa Anderson", department: "Finance", status: "in_progress", progress: 25 },
 ];
 
-const StepCard = ({ step, index, isLast }: { step: ModuleStep; index: number; isLast: boolean }) => (
+const StepCard = ({ step, index, isLast, onPreview }: { step: ModuleStep; index: number; isLast: boolean; onPreview: () => void }) => (
   <div className="flex gap-4">
     {/* Timeline connector */}
     <div className="flex flex-col items-center">
@@ -43,10 +44,13 @@ const StepCard = ({ step, index, isLast }: { step: ModuleStep; index: number; is
     </div>
 
     {/* Step content */}
-    <div className={cn(
-      "flex-1 rounded-lg border p-4 mb-3",
-      step.isAvailable ? "bg-card" : "bg-muted/50 opacity-60"
-    )}>
+    <div
+      className={cn(
+        "flex-1 rounded-lg border p-4 mb-3 cursor-pointer transition-colors hover:border-primary/40",
+        step.isAvailable ? "bg-card" : "bg-muted/50 opacity-60"
+      )}
+      onClick={onPreview}
+    >
       <div className="flex items-start justify-between gap-3 mb-2">
         <h5 className="font-medium text-sm">{step.content.title}</h5>
         <div className="flex items-center gap-2 shrink-0">
@@ -60,17 +64,12 @@ const StepCard = ({ step, index, isLast }: { step: ModuleStep; index: number; is
               <><FileText className="h-3 w-3" /> PDF</>
             )}
           </Badge>
+          <Eye className="h-4 w-4 text-muted-foreground" />
         </div>
       </div>
       <p className="text-xs text-muted-foreground leading-relaxed">
         {step.content.description || "No description provided."}
       </p>
-      {step.type === "video" && "duration" in step.content && (step.content as { duration?: string }).duration && (
-        <div className="flex items-center gap-1 mt-2 text-xs text-muted-foreground">
-          <Clock className="h-3 w-3" />
-          <span>{(step.content as { duration?: string }).duration}</span>
-        </div>
-      )}
     </div>
   </div>
 );
@@ -97,6 +96,7 @@ const ModuleDetailsPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [assignModalOpen, setAssignModalOpen] = useState(false);
+  const [previewStep, setPreviewStep] = useState<{ step: ModuleStep; index: number } | null>(null);
 
   const module = mockModules.find((m) => String(m.id) === id);
 
@@ -180,7 +180,7 @@ const ModuleDetailsPage = () => {
                   <p className="text-sm text-muted-foreground">No steps configured.</p>
                 ) : (
                   module.steps.map((step, i) => (
-                    <StepCard key={`${step.order}-${step.content.id}`} step={step} index={i} isLast={i === module.steps.length - 1} />
+                    <StepCard key={`${step.order}-${step.content.id}`} step={step} index={i} isLast={i === module.steps.length - 1} onPreview={() => setPreviewStep({ step, index: i })} />
                   ))
                 )}
               </div>
@@ -252,6 +252,13 @@ const ModuleDetailsPage = () => {
         onOpenChange={setAssignModalOpen}
         moduleId={String(module.id)}
         moduleTitle={module.title}
+      />
+
+      <StepPreviewModal
+        open={!!previewStep}
+        onOpenChange={(open) => !open && setPreviewStep(null)}
+        step={previewStep?.step ?? null}
+        stepIndex={previewStep?.index ?? 0}
       />
     </div>
   );
