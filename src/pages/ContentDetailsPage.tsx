@@ -1,10 +1,13 @@
+import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Play, FileText, HelpCircle, CheckCircle2, XCircle } from "lucide-react";
+import { ArrowLeft, Play, FileText, HelpCircle, CheckCircle2, XCircle, UserPlus, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { mockContent } from "@/data/mockContent";
 import { Question } from "@/types/content";
+import { AssignUsersToContentModal } from "@/components/content/AssignUsersToContentModal";
 
 function QuestionCard({ question, index }: { question: Question; index: number }) {
   return (
@@ -36,6 +39,7 @@ function QuestionCard({ question, index }: { question: Question; index: number }
 const ContentDetailsPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [assignModalOpen, setAssignModalOpen] = useState(false);
   const item = mockContent.find((c) => c.id === Number(id));
 
   if (!item) {
@@ -60,17 +64,30 @@ const ContentDetailsPage = () => {
       </Button>
 
       {/* Header */}
-      <div className="flex items-center gap-3">
-        <div className="h-10 w-10 rounded-lg bg-muted flex items-center justify-center">
-          {item.type === "video" ? <Play className="h-5 w-5 text-muted-foreground" /> : <FileText className="h-5 w-5 text-muted-foreground" />}
+      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="h-10 w-10 rounded-lg bg-muted flex items-center justify-center">
+            {item.type === "video" ? <Play className="h-5 w-5 text-muted-foreground" /> : <FileText className="h-5 w-5 text-muted-foreground" />}
+          </div>
+          <div>
+            <h1 className="text-2xl font-bold">{item.title}</h1>
+            <Badge variant="outline" className="gap-1 mt-1">
+              {item.type === "video" ? <><Play className="h-3 w-3" />Video</> : <><FileText className="h-3 w-3" />PDF</>}
+            </Badge>
+          </div>
         </div>
-        <div>
-          <h1 className="text-2xl font-bold">{item.title}</h1>
-          <Badge variant="outline" className="gap-1 mt-1">
-            {item.type === "video" ? <><Play className="h-3 w-3" />Video</> : <><FileText className="h-3 w-3" />PDF</>}
-          </Badge>
-        </div>
+        <Button onClick={() => setAssignModalOpen(true)}>
+          <UserPlus className="h-4 w-4 mr-2" />
+          Assign Users
+        </Button>
       </div>
+
+      <AssignUsersToContentModal
+        open={assignModalOpen}
+        onOpenChange={setAssignModalOpen}
+        contentTitle={item.title}
+        contentId={item.id}
+      />
 
       {/* Thumbnail */}
       {item.hasThumbnail && item.thumbnailUrl && (
